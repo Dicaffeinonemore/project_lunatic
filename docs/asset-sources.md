@@ -60,7 +60,7 @@
 | `npcs/` | 잡화상, 약초상, 민병대 보급관, 민병대 참모 (정면·대각) | 구 저장소 `output/prologue-npcs` |
 | `militia/` | 민병대 궁수·지휘관·창병·검병 (리메이크 예정) | 구 저장소 `output/prologue-militia` |
 | `maps/forest-layers/` | 프롤로그 맵 9구역 숲 레이어판 (`background.png`, `floor.png`, `layers.ora`, 요소 조각, `layout.json`) | 구 저장소 `output/prologue-maps-v3-forest-layers` |
-| `maps/resistance-camp/` | 민병대 저항군 야영지 배경 v1~v3, 지휘 천막 브리핑 | 구 저장소 `output/militia-resistance-camp` |
+| `maps/resistance-camp/` | 민병대 저항군 야영지 배경 v1~v3, 지휘 천막 브리핑 | 구 저장소 `output/militia-resistance-camp` (태그 이후 커밋 `f4e4a4e`에 있음, `legacy-final`에는 없음) |
 
 ## 구 도구 — `tools/legacy/`
 
