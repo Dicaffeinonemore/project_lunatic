@@ -26,6 +26,8 @@
 | `art/viesa-black-moon-volley.png/.json` | 비에사 필살기 흑월 난사 | 같은 곳 |
 | `rika/*.png`, `rika/frames.json` | 바렐 회전 베기(whirl)·견제 찌르기(thrust)·대시 찌르기·흑월참 1~3 | `godot/phase14/movesets/rika/` |
 
+만든 도구: 위 아틀라스는 모두 AutoSprite 시트로 만들었다. `rika/`라는 이름은 구 프로젝트의 처리 도구 이름(`build-barel-rika.py`)이고, 원본 6장은 바탕화면 `바렐 4차\varel autosprite`의 AutoSprite 시트와 바이트 단위로 같다(2026-12-11 해시 비교). `source_art/heroes/barel/rika-source/`의 나머지 시트(2026-11-05~06의 10f 시트들과 `o키 16f`, `u키 14f` 등)는 Rika AI 출력물이거나 출처가 확인되지 않았으며, 게임용 아틀라스에 쓰이지 않는다. 출시 빌드에 넣지 않는다(`docs/RELEASE_PLAN.md`).
+
 주의: 메타데이터 안의 페이지 경로는 구 프로젝트 기준(`godot/phase14/...`, `res://phase14/...`)이다.
 이 프로젝트에서 쓰려면 빌드 도구를 새 경로로 옮겨 다시 만들어야 한다(AGENTS.md: 메타데이터는 손으로 고치지 않는다).
 동작 타이밍(판정 ms)은 `tools/legacy/heroes/barel-rika.js`, `tools/legacy/heroes/godot/*.gd`와 구 저장소 `patch_note/patch_1.76.txt`에 있다.
