@@ -1,0 +1,75 @@
+# 에셋 출처
+
+구 프로젝트 `streamlit_practice`(GitHub `Lunatic_nights`, 태그 `legacy-final`)에서 2026-12-11에 옮긴 에셋의 출처와 상태를 적는다.
+바렐·비에사는 구 게임 최종판(v1.76) 기준이다. 바탕화면의 더 새로운 버전(바렐 5차, 비에사 4차)은 아직 옮기지 않았다.
+
+## 저장 위치
+
+| 폴더 | git | 내용 |
+|---|---|---|
+| `assets/` | 커밋 | 게임에 바로 쓸 수 있게 만든 아틀라스와 메타데이터 |
+| `source_art/` | **무시** (`.gitignore`) | 원본 시트. 용량이 커서(약 600MB) git 밖에 둔다. `.gdignore`가 있어 Godot도 가져오지 않는다 |
+| `tools/legacy/` | 커밋 | 구 프로젝트의 빌드 도구. 경로가 구 프로젝트 기준이라 그대로는 돌지 않는다. `.gdignore`가 있어 Godot이 `.gd`를 읽지 않는다 |
+
+`source_art/`가 지워졌을 때 되살릴 곳은 아래 표의 "백업" 칸에 적었다.
+"바탕화면"은 `C:\Users\훈도\Desktop\흑월의 기사 리부트`, "구 저장소"는 `legacy-final` 태그다.
+
+## 영웅 (v1.76)
+
+### 게임용 아틀라스 — `assets/characters/heroes/`
+
+| 파일 | 내용 | 구 프로젝트 경로 |
+|---|---|---|
+| `frames.json` | 바렐·비에사 클립별 장 배치 (페이지, 영역, 발 기준점). `pixelScale` 0.5 = 월드 1px당 아틀라스 2px | `godot/phase14/movesets/frames.json` |
+| `art/barel-0~3.webp`, `barel-cast.webp`, `barel-run.webp` | 바렐 대기·걷기·달리기·콤보·점프 공격·잡기·두루마리 등 | `godot/phase14/movesets/art/` |
+| `art/viesa-0~4.webp`, `viesa-cast.webp` | 비에사 전 동작 | 같은 곳 |
+| `art/viesa-black-moon-volley.png/.json` | 비에사 필살기 흑월 난사 | 같은 곳 |
+| `rika/*.png`, `rika/frames.json` | 바렐 회전 베기(whirl)·견제 찌르기(thrust)·대시 찌르기·흑월참 1~3 | `godot/phase14/movesets/rika/` |
+
+주의: 메타데이터 안의 페이지 경로는 구 프로젝트 기준(`godot/phase14/...`, `res://phase14/...`)이다.
+이 프로젝트에서 쓰려면 빌드 도구를 새 경로로 옮겨 다시 만들어야 한다(AGENTS.md: 메타데이터는 손으로 고치지 않는다).
+동작 타이밍(판정 ms)은 `tools/legacy/heroes/barel-rika.js`, `tools/legacy/heroes/godot/*.gd`와 구 저장소 `patch_note/patch_1.76.txt`에 있다.
+
+### 원본 — `source_art/heroes/`
+
+| 폴더 | 내용 | 백업 |
+|---|---|---|
+| `barel/autosprite-4th-zip/varel autosprite.zip` | 바렐 4차 AutoSprite 시트 (`build-hero-movesets.py`의 첫 번째 인자) | 바탕화면 `바렐 에셋\바렐 4차` |
+| `barel/autosprite-overrides/` | ZIP보다 우선하는 2차 시트: 1타 22f, 2,3타 25f, 달리기 25f, 점프 공격 20f, 뇌격(두루마리) | 구 프로젝트 폴더 `assets/barel/autosprite` (git 미추적), 바탕화면 4차 `varel autosprite` 폴더 |
+| `barel/rika-source/` | 회전 베기·견제 찌르기·흑월참 원본 (`build-barel-rika.py`) | 구 프로젝트 폴더 `assets/barel/rika-source` (git 미추적) |
+| `viesa/autosprite-2nd-zip/viesa autosprite.zip`, `viesa_ult.zip` | 비에사 2차 도안 AutoSprite 시트 (`build-hero-movesets.py`의 두 번째 인자) | 바탕화면 `비에사 에셋\2차 도안` |
+| `viesa/autosprite-overrides/` | 달리기 23f, 흑월 난사 22f, 뇌격 두루마리 | 구 프로젝트 폴더 `assets/viesa/autosprite` (git 미추적) |
+| `viesa/lightning-scroll/` | 뇌격 두루마리 시전 원본 | 구 저장소 `assets_src/viesa/lightning-scroll` |
+
+## 프롤로그
+
+### 게임용 스프라이트 — `assets/prologue/villagers/`
+
+| 파일 | 내용 | 구 프로젝트 경로 |
+|---|---|---|
+| `sprites/*.png` (40장) | 주민 10명 × 서기·도주 × 측면·대각 | `output/prologue-villagers-v2/sprites` |
+| `sprites.json` | 위 스프라이트 메타데이터 | `output/prologue-villagers-v2/sprites.json` |
+
+### 원본 — `source_art/prologue/`
+
+| 폴더 | 내용 | 백업 |
+|---|---|---|
+| `villagers/autosprite/<이름>/<동작>/` | 주민 10명 AutoSprite 시트(`spritesheet.png` + `atlas.json`). 대기·도주·겁먹은 대기·달리기 | 바탕화면 `프롤로그\마을 주민\*.zip` (ZIP 안의 낱장 `frames/`는 시트와 같아 빼고 옮김) |
+| `villagers/v2-standing-source/`, `v2-fleeing-source/` | v2 스프라이트를 만든 서기·도주 원본 | 구 저장소 `output/prologue-villagers-v2` |
+| `villagers/*-comparison.png` | v2 크기 비교 이미지 | 같은 곳 |
+| `npcs/` | 잡화상, 약초상, 민병대 보급관, 민병대 참모 (정면·대각) | 구 저장소 `output/prologue-npcs` |
+| `militia/` | 민병대 궁수·지휘관·창병·검병 (리메이크 예정) | 구 저장소 `output/prologue-militia` |
+| `maps/forest-layers/` | 프롤로그 맵 9구역 숲 레이어판 (`background.png`, `floor.png`, `layers.ora`, 요소 조각, `layout.json`) | 구 저장소 `output/prologue-maps-v3-forest-layers` |
+| `maps/resistance-camp/` | 민병대 저항군 야영지 배경 v1~v3, 지휘 천막 브리핑 | 구 저장소 `output/militia-resistance-camp` |
+
+## 구 도구 — `tools/legacy/`
+
+| 파일 | 용도 |
+|---|---|
+| `heroes/build-hero-movesets.py` | AutoSprite ZIP + 수정본으로 `frames.json`과 `art/*.webp`를 만든다 (클립별 원본 장 번호·발 기준선 표 포함) |
+| `heroes/build-barel-rika.py`, `export-godot-rika.cjs`, `barel-rika.js`, `barel-rika-data.js` | 바렐 회전 베기·견제 찌르기·흑월참 아틀라스와 타임라인 |
+| `heroes/build-hero-scroll-cast.py`, `viesa-ult-strip-arrows.py` | 두루마리 시전 시트, 흑월 난사 화살 정리 |
+| `heroes/godot/*.gd` | 구 Godot의 무브셋 재생 코드 (참고용) |
+| `prologue/split_prologue_layers.cjs`, `split_prologue_elements.cjs`, `animate_prologue_approach.py`, `prologue-layer-masks/` | 프롤로그 맵 레이어·요소 분리, 접근 연출 |
+
+주민 v2 스프라이트를 만든 스크립트는 구 저장소에서 찾지 못했다.

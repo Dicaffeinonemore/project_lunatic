@@ -1,0 +1,1051 @@
+{
+ "frames": [
+  {
+   "filename": "black-moon-volley 0",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 1",
+   "frame": {
+    "x": 384,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 2",
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 3",
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 4",
+   "frame": {
+    "x": 1536,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 5",
+   "frame": {
+    "x": 1920,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 6",
+   "frame": {
+    "x": 0,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 7",
+   "frame": {
+    "x": 384,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 8",
+   "frame": {
+    "x": 768,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 9",
+   "frame": {
+    "x": 1152,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 10",
+   "frame": {
+    "x": 1536,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 11",
+   "frame": {
+    "x": 1920,
+    "y": 256,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 12",
+   "frame": {
+    "x": 0,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 13",
+   "frame": {
+    "x": 384,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 14",
+   "frame": {
+    "x": 768,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 15",
+   "frame": {
+    "x": 1152,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 16",
+   "frame": {
+    "x": 1536,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 17",
+   "frame": {
+    "x": 1920,
+    "y": 512,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 18",
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 19",
+   "frame": {
+    "x": 384,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 20",
+   "frame": {
+    "x": 768,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 21",
+   "frame": {
+    "x": 1152,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 22",
+   "frame": {
+    "x": 1536,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 23",
+   "frame": {
+    "x": 1920,
+    "y": 768,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 24",
+   "frame": {
+    "x": 0,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 25",
+   "frame": {
+    "x": 384,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 26",
+   "frame": {
+    "x": 768,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 27",
+   "frame": {
+    "x": 1152,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 28",
+   "frame": {
+    "x": 1536,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 29",
+   "frame": {
+    "x": 1920,
+    "y": 1024,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 30",
+   "frame": {
+    "x": 0,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 31",
+   "frame": {
+    "x": 384,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 32",
+   "frame": {
+    "x": 768,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 33",
+   "frame": {
+    "x": 1152,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 34",
+   "frame": {
+    "x": 1536,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 35",
+   "frame": {
+    "x": 1920,
+    "y": 1280,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 36",
+   "frame": {
+    "x": 0,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 37",
+   "frame": {
+    "x": 384,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 38",
+   "frame": {
+    "x": 768,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 39",
+   "frame": {
+    "x": 1152,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 40",
+   "frame": {
+    "x": 1536,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 41",
+   "frame": {
+    "x": 1920,
+    "y": 1536,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 42",
+   "frame": {
+    "x": 0,
+    "y": 1792,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 43",
+   "frame": {
+    "x": 384,
+    "y": 1792,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 44",
+   "frame": {
+    "x": 768,
+    "y": 1792,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  },
+  {
+   "filename": "black-moon-volley 45",
+   "frame": {
+    "x": 1152,
+    "y": 1792,
+    "w": 384,
+    "h": 256
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 384,
+    "h": 256
+   },
+   "sourceSize": {
+    "w": 384,
+    "h": 256
+   },
+   "duration": 33
+  }
+ ],
+ "meta": {
+  "app": "https://github.com/patch-gg/pixelfx",
+  "version": "1",
+  "image": "viesa-black-moon-volley.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 2304,
+   "h": 2048
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "black-moon-volley",
+    "from": 0,
+    "to": 45,
+    "direction": "forward"
+   }
+  ],
+  "pixelfx": {
+   "id": "shadow/black-moon-volley",
+   "name": "Black moon volley",
+   "fps": 30,
+   "loop": false,
+   "frames": 46,
+   "frameSize": [
+    384,
+    256
+   ],
+   "pivot": [
+    192,
+    212
+   ],
+   "columns": 6
+  }
+ }
+}

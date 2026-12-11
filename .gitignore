@@ -2,3 +2,6 @@
 .godot/
 /android/
 *.tmp
+
+# 원본 아트 (용량이 커서 git 밖에 둔다. 출처: docs/asset-sources.md)
+/source_art/

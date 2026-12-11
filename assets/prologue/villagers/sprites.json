@@ -1,0 +1,439 @@
+{
+  "canvasPx": [
+    768,
+    768
+  ],
+  "pivotPx": [
+    384,
+    720
+  ],
+  "sourcePixelsPerWorldPixel": 6,
+  "worldPixelsPerSourcePixel": 0.16666666666666666,
+  "worldSize": [
+    128.0,
+    128.0
+  ],
+  "pivotWorldPx": [
+    64.0,
+    120.0
+  ],
+  "referenceHeightsWorldPx": {
+    "gameIdle": {
+      "바렐": 102.0,
+      "비에사": 97.5
+    },
+    "referenceArt": {
+      "지휘관": 105,
+      "검병": 103,
+      "창병": 103,
+      "궁병": 96,
+      "촌장": 99,
+      "잡화상": 90,
+      "약초학자": 92,
+      "보급관": 104,
+      "책사": 101
+    }
+  },
+  "sprites": {
+    "adult-man-standing-diagonal-right": {
+      "image": "sprites/adult-man-standing-diagonal-right.png",
+      "heightWorldPx": 94,
+      "opaqueBoundsPx": [
+        297,
+        155,
+        485,
+        720
+      ]
+    },
+    "adult-man-fleeing-diagonal-right": {
+      "image": "sprites/adult-man-fleeing-diagonal-right.png",
+      "heightWorldPx": 87,
+      "opaqueBoundsPx": [
+        174,
+        197,
+        590,
+        720
+      ]
+    },
+    "adult-man-standing-side-right": {
+      "image": "sprites/adult-man-standing-side-right.png",
+      "heightWorldPx": 94,
+      "opaqueBoundsPx": [
+        313,
+        156,
+        470,
+        720
+      ]
+    },
+    "adult-man-fleeing-side-right": {
+      "image": "sprites/adult-man-fleeing-side-right.png",
+      "heightWorldPx": 87,
+      "opaqueBoundsPx": [
+        163,
+        197,
+        606,
+        720
+      ]
+    },
+    "adult-woman-standing-diagonal-right": {
+      "image": "sprites/adult-woman-standing-diagonal-right.png",
+      "heightWorldPx": 88,
+      "opaqueBoundsPx": [
+        284,
+        192,
+        462,
+        720
+      ]
+    },
+    "adult-woman-fleeing-diagonal-right": {
+      "image": "sprites/adult-woman-fleeing-diagonal-right.png",
+      "heightWorldPx": 83,
+      "opaqueBoundsPx": [
+        233,
+        222,
+        541,
+        720
+      ]
+    },
+    "adult-woman-standing-side-right": {
+      "image": "sprites/adult-woman-standing-side-right.png",
+      "heightWorldPx": 88,
+      "opaqueBoundsPx": [
+        293,
+        192,
+        464,
+        720
+      ]
+    },
+    "adult-woman-fleeing-side-right": {
+      "image": "sprites/adult-woman-fleeing-side-right.png",
+      "heightWorldPx": 83,
+      "opaqueBoundsPx": [
+        220,
+        222,
+        552,
+        720
+      ]
+    },
+    "boy-standing-diagonal-right": {
+      "image": "sprites/boy-standing-diagonal-right.png",
+      "heightWorldPx": 65,
+      "opaqueBoundsPx": [
+        330,
+        331,
+        446,
+        720
+      ]
+    },
+    "boy-fleeing-diagonal-right": {
+      "image": "sprites/boy-fleeing-diagonal-right.png",
+      "heightWorldPx": 59,
+      "opaqueBoundsPx": [
+        283,
+        366,
+        481,
+        720
+      ]
+    },
+    "boy-standing-side-right": {
+      "image": "sprites/boy-standing-side-right.png",
+      "heightWorldPx": 65,
+      "opaqueBoundsPx": [
+        331,
+        331,
+        437,
+        720
+      ]
+    },
+    "boy-fleeing-side-right": {
+      "image": "sprites/boy-fleeing-side-right.png",
+      "heightWorldPx": 59,
+      "opaqueBoundsPx": [
+        263,
+        366,
+        483,
+        720
+      ]
+    },
+    "girl-standing-diagonal-right": {
+      "image": "sprites/girl-standing-diagonal-right.png",
+      "heightWorldPx": 61,
+      "opaqueBoundsPx": [
+        315,
+        355,
+        445,
+        720
+      ]
+    },
+    "girl-fleeing-diagonal-right": {
+      "image": "sprites/girl-fleeing-diagonal-right.png",
+      "heightWorldPx": 56,
+      "opaqueBoundsPx": [
+        285,
+        385,
+        494,
+        720
+      ]
+    },
+    "girl-standing-side-right": {
+      "image": "sprites/girl-standing-side-right.png",
+      "heightWorldPx": 61,
+      "opaqueBoundsPx": [
+        321,
+        355,
+        440,
+        720
+      ]
+    },
+    "girl-fleeing-side-right": {
+      "image": "sprites/girl-fleeing-side-right.png",
+      "heightWorldPx": 56,
+      "opaqueBoundsPx": [
+        276,
+        385,
+        501,
+        720
+      ]
+    },
+    "old-man-standing-diagonal-right": {
+      "image": "sprites/old-man-standing-diagonal-right.png",
+      "heightWorldPx": 82,
+      "opaqueBoundsPx": [
+        307,
+        228,
+        515,
+        720
+      ]
+    },
+    "old-man-fleeing-diagonal-right": {
+      "image": "sprites/old-man-fleeing-diagonal-right.png",
+      "heightWorldPx": 77,
+      "opaqueBoundsPx": [
+        247,
+        258,
+        594,
+        720
+      ]
+    },
+    "old-man-standing-side-right": {
+      "image": "sprites/old-man-standing-side-right.png",
+      "heightWorldPx": 82,
+      "opaqueBoundsPx": [
+        297,
+        228,
+        507,
+        720
+      ]
+    },
+    "old-man-fleeing-side-right": {
+      "image": "sprites/old-man-fleeing-side-right.png",
+      "heightWorldPx": 77,
+      "opaqueBoundsPx": [
+        251,
+        258,
+        598,
+        720
+      ]
+    },
+    "old-woman-standing-diagonal-right": {
+      "image": "sprites/old-woman-standing-diagonal-right.png",
+      "heightWorldPx": 78,
+      "opaqueBoundsPx": [
+        289,
+        252,
+        490,
+        720
+      ]
+    },
+    "old-woman-fleeing-diagonal-right": {
+      "image": "sprites/old-woman-fleeing-diagonal-right.png",
+      "heightWorldPx": 74,
+      "opaqueBoundsPx": [
+        279,
+        276,
+        580,
+        720
+      ]
+    },
+    "old-woman-standing-side-right": {
+      "image": "sprites/old-woman-standing-side-right.png",
+      "heightWorldPx": 78,
+      "opaqueBoundsPx": [
+        302,
+        252,
+        491,
+        720
+      ]
+    },
+    "old-woman-fleeing-side-right": {
+      "image": "sprites/old-woman-fleeing-side-right.png",
+      "heightWorldPx": 74,
+      "opaqueBoundsPx": [
+        280,
+        276,
+        563,
+        720
+      ]
+    },
+    "bald-middle-aged-man-standing-diagonal-right": {
+      "image": "sprites/bald-middle-aged-man-standing-diagonal-right.png",
+      "heightWorldPx": 91,
+      "opaqueBoundsPx": [
+        246,
+        173,
+        520,
+        720
+      ]
+    },
+    "bald-middle-aged-man-standing-side-right": {
+      "image": "sprites/bald-middle-aged-man-standing-side-right.png",
+      "heightWorldPx": 91,
+      "opaqueBoundsPx": [
+        286,
+        173,
+        483,
+        720
+      ]
+    },
+    "bald-middle-aged-man-fleeing-diagonal-right": {
+      "image": "sprites/bald-middle-aged-man-fleeing-diagonal-right.png",
+      "heightWorldPx": 85,
+      "opaqueBoundsPx": [
+        193,
+        210,
+        596,
+        720
+      ]
+    },
+    "bald-middle-aged-man-fleeing-side-right": {
+      "image": "sprites/bald-middle-aged-man-fleeing-side-right.png",
+      "heightWorldPx": 85,
+      "opaqueBoundsPx": [
+        165,
+        210,
+        607,
+        720
+      ]
+    },
+    "tied-haired-young-man-standing-diagonal-right": {
+      "image": "sprites/tied-haired-young-man-standing-diagonal-right.png",
+      "heightWorldPx": 96,
+      "opaqueBoundsPx": [
+        301,
+        143,
+        462,
+        720
+      ]
+    },
+    "tied-haired-young-man-standing-side-right": {
+      "image": "sprites/tied-haired-young-man-standing-side-right.png",
+      "heightWorldPx": 96,
+      "opaqueBoundsPx": [
+        334,
+        143,
+        452,
+        720
+      ]
+    },
+    "tied-haired-young-man-fleeing-diagonal-right": {
+      "image": "sprites/tied-haired-young-man-fleeing-diagonal-right.png",
+      "heightWorldPx": 89,
+      "opaqueBoundsPx": [
+        189,
+        185,
+        647,
+        720
+      ]
+    },
+    "tied-haired-young-man-fleeing-side-right": {
+      "image": "sprites/tied-haired-young-man-fleeing-side-right.png",
+      "heightWorldPx": 89,
+      "opaqueBoundsPx": [
+        166,
+        185,
+        655,
+        720
+      ]
+    },
+    "long-haired-young-woman-standing-diagonal-right": {
+      "image": "sprites/long-haired-young-woman-standing-diagonal-right.png",
+      "heightWorldPx": 88,
+      "opaqueBoundsPx": [
+        291,
+        192,
+        474,
+        720
+      ]
+    },
+    "long-haired-young-woman-standing-side-right": {
+      "image": "sprites/long-haired-young-woman-standing-side-right.png",
+      "heightWorldPx": 88,
+      "opaqueBoundsPx": [
+        300,
+        192,
+        464,
+        720
+      ]
+    },
+    "long-haired-young-woman-fleeing-diagonal-right": {
+      "image": "sprites/long-haired-young-woman-fleeing-diagonal-right.png",
+      "heightWorldPx": 82,
+      "opaqueBoundsPx": [
+        239,
+        228,
+        547,
+        720
+      ]
+    },
+    "long-haired-young-woman-fleeing-side-right": {
+      "image": "sprites/long-haired-young-woman-fleeing-side-right.png",
+      "heightWorldPx": 82,
+      "opaqueBoundsPx": [
+        231,
+        228,
+        562,
+        720
+      ]
+    },
+    "bob-haired-monk-woman-standing-diagonal-right": {
+      "image": "sprites/bob-haired-monk-woman-standing-diagonal-right.png",
+      "heightWorldPx": 90,
+      "opaqueBoundsPx": [
+        281,
+        179,
+        459,
+        720
+      ]
+    },
+    "bob-haired-monk-woman-standing-side-right": {
+      "image": "sprites/bob-haired-monk-woman-standing-side-right.png",
+      "heightWorldPx": 90,
+      "opaqueBoundsPx": [
+        295,
+        179,
+        450,
+        720
+      ]
+    },
+    "bob-haired-monk-woman-fleeing-diagonal-right": {
+      "image": "sprites/bob-haired-monk-woman-fleeing-diagonal-right.png",
+      "heightWorldPx": 84,
+      "opaqueBoundsPx": [
+        233,
+        216,
+        632,
+        720
+      ]
+    },
+    "bob-haired-monk-woman-fleeing-side-right": {
+      "image": "sprites/bob-haired-monk-woman-fleeing-side-right.png",
+      "heightWorldPx": 84,
+      "opaqueBoundsPx": [
+        207,
+        216,
+        600,
+        720
+      ]
+    }
+  }
+}
