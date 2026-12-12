@@ -20,16 +20,17 @@
 
 | 파일 | 내용 | 구 프로젝트 경로 |
 |---|---|---|
-| `frames.json` | 바렐·비에사 클립별 장 배치 (페이지, 영역, 발 기준점). `pixelScale` 0.5 = 월드 1px당 아틀라스 2px | `godot/phase14/movesets/frames.json` |
-| `art/barel-0~3.webp`, `barel-cast.webp`, `barel-run.webp` | 바렐 대기·걷기·달리기·콤보·점프 공격·잡기·두루마리 등 | `godot/phase14/movesets/art/` |
-| `art/viesa-0~4.webp`, `viesa-cast.webp` | 비에사 전 동작 | 같은 곳 |
+| `frames.json` | 바렐·비에사 클립별 장 배치 (페이지, 영역, 발 기준점). `pixelScale` 0.5 = 월드 1px당 아틀라스 2px, `standHeight` = 서 있는 키(월드) | 2026-12-12 `tools/build_hero_atlas.py`로 다시 만듦 |
+| `art/barel-0~5.webp` | 바렐 대기·걷기·달리기·대시·점프·콤보·점프 공격·피격·넘어짐·잡기·검기 등 17클립 | 같음 |
+| `art/viesa-0~7.webp` | 비에사 32클립 | 같음 |
 | `art/viesa-black-moon-volley.png/.json` | 비에사 필살기 흑월 난사 | 같은 곳 |
 | `rika/*.png`, `rika/frames.json` | 바렐 회전 베기(whirl)·견제 찌르기(thrust)·대시 찌르기·흑월참 1~3 | `godot/phase14/movesets/rika/` |
 
 만든 도구: 위 아틀라스는 모두 AutoSprite 시트로 만들었다. `rika/`라는 이름은 구 프로젝트의 처리 도구 이름(`build-barel-rika.py`)이고, 원본 6장은 바탕화면 `바렐 4차\varel autosprite`의 AutoSprite 시트와 바이트 단위로 같다(2026-12-11 해시 비교). `source_art/heroes/barel/rika-source/`의 나머지 시트(2026-11-05~06의 10f 시트들과 `o키 16f`, `u키 14f` 등)는 Rika AI 출력물이거나 출처가 확인되지 않았으며, 게임용 아틀라스에 쓰이지 않는다. 출시 빌드에 넣지 않는다(`docs/RELEASE_PLAN.md`).
 
-주의: 메타데이터 안의 페이지 경로는 구 프로젝트 기준(`godot/phase14/...`, `res://phase14/...`)이다.
-이 프로젝트에서 쓰려면 빌드 도구를 새 경로로 옮겨 다시 만들어야 한다(AGENTS.md: 메타데이터는 손으로 고치지 않는다).
+2026-12-12: `tools/build_hero_atlas.py`(구 `build-hero-movesets.py` 이식)로 아래 원본에서 다시 만들었다. 새 해상도(1280×720)에서 바렐 키 136.3·비에사 130.6을 월드 1px당 2px로 담는다(원본 서 있는 키 468·508px라 밀도 충분).
+구 v1.76 페이지 중 두루마리 시전(`barel-cast`, `viesa-cast`, `cast` 클립)은 다른 도구(`build-hero-scroll-cast.py`)가 덧붙이던 것이라 이번 빌드에 없다. 필요해지면 그 도구도 옮긴다. 이전 페이지는 git 기록(커밋 `d2617f2`)에 있다.
+`rika/`와 `art/viesa-black-moon-volley.*`는 아직 구 프로젝트 기준 경로의 메타데이터 그대로다.
 동작 타이밍(판정 ms)은 `tools/legacy/heroes/barel-rika.js`, `tools/legacy/heroes/godot/*.gd`와 구 저장소 `patch_note/patch_1.76.txt`에 있다.
 
 ### 원본 — `source_art/heroes/`
@@ -51,6 +52,16 @@
 |---|---|---|
 | `sprites/*.png` (40장) | 주민 10명 × 서기·도주 × 측면·대각 | `output/prologue-villagers-v2/sprites` |
 | `sprites.json` | 위 스프라이트 메타데이터 | `output/prologue-villagers-v2/sprites.json` |
+
+### 게임용 배경 — `assets/prologue/maps/`
+
+`python tools/build_prologue_maps.py`가 아래 원본의 `animation/`으로 만든다 (2026-12-12).
+
+| 파일 | 내용 |
+|---|---|
+| `<구역>/loop.ogv` | 움직이는 배경 반복 영상. 미리보기 GIF(01은 MP4)를 Theora 4:4:4, 품질 7로 바꿨다. GIF가 256색이라 원본 프레임보다 색이 거칠다. 원본 프레임이 필요하면 `tools/legacy/prologue/animate_*.py`로 다시 렌더한다(01·02·08·09만 스크립트가 있다) |
+| `<구역>/still.webp` | `background.png` + `floor.png` 합성 정지 화면. 헤드리스 테스트와 영상 로드 전 표시용 |
+| `zones.json` | 구역 순서·이름·월드 크기·보행 깊이·영웅 조명 |
 
 ### 원본 — `source_art/prologue/`
 

@@ -8,7 +8,25 @@
 1. Godot 4.7 에디터에서 `project.godot` 을 연다.
 2. F5 (메인 씬: `scenes/main.tscn`).
 
-## 조작법
+## 프롤로그 뼈대 (새 전투 코어)
+
+타이틀의 **프롤로그**로 시작한다. 리부트 기획안의 프롤로그(마을 급습 → 바렐 첫 등장 → 비에사 합류 → 1장)를 9구역 움직이는 배경 위에 뼈대로 세웠다.
+
+- 새 전투 코어 `scripts/fight/`: 몸(`Fighter`)과 조종(`FighterController` → `LocalController` 키보드·패드 / `BrawlerAI`)을 나눠 2인 협동을 전제한다. 판정·속도 값은 `fighter_kit.gd`.
+- 진행표 `scripts/prologue/prologue_data.gd`: 구역별 웨이브(화면 잠금 → 전멸 시 해제)와 컷신 자리 카드. 대사·튜토리얼·적 에셋은 아직 자리만 있다.
+- 바렐: 걷기, 달리기(같은 방향 두 번), 대시, 점프, 3연타 콤보, 공중 공격. 비에사: 근접 4연타·공중 공격(6구역에서 합류, 두 번째 패드의 Start/A로 2P 조종, 없으면 임시 AI).
+- 적은 임시 그림(도적 2종, 사냥개, 6구역 정예 도살자).
+- 카메라: 전투 중 1.35배 확대, 컷신 자리 카드가 뜨면 0.7초에 걸쳐 전체 화면으로 물러났다가 카드를 넘기면 다시 확대한다.
+
+| 동작 | 키보드 (1P) | 패드 |
+|---|---|---|
+| 이동 | WASD / 방향키 | 왼쪽 스틱 / 십자키 |
+| 공격 · 콤보 | J | X |
+| 점프 (공중에서 J = 공중 공격) | K / Space | A |
+| 대시 | Shift | B / RT |
+| 일시정지 | Esc | Start |
+
+## 프로토타입 조작법
 
 | 동작 | 키보드 | 패드 |
 |---|---|---|
@@ -58,6 +76,9 @@ scripts/world/              Backdrop(패럴랙스 배경) / FogLayer / Npc
 scripts/ui/                 Hud(간소화 HUD) / MenuPanel(상점·전직·여관·일시정지·결과) / ItemIcon
 scripts/scenes/             title / class_select / town / world_map / stage
 scripts/core/               Fig(절차적 캐릭터·아이콘 드로잉) / UIKit(UI 스타일)
+scripts/fight/              새 전투 코어: Fighter / FighterKit / FighterController / LocalController / BrawlerAI / HeroAtlas
+scripts/prologue/           프롤로그 화면, HUD, 진행표
+tools/                      에셋 빌드 도구 (build_hero_atlas.py, build_prologue_maps.py), legacy/ 구 도구
 tests/                      헤드리스 자동 테스트
 ```
 
@@ -70,6 +91,10 @@ godot --headless --path . --fixed-fps 60 -- --smoke
 godot --headless --path . --fixed-fps 60 -- --combat
 # 각 화면 스크린샷 저장 (창 모드)
 godot --path . -- --shots <출력 폴더>
+# 프롤로그: 봇이 바렐로 9구역을 끝까지 진행 (비에사 합류, 정예 격파)
+godot --headless --path . --fixed-fps 60 -- --prologue
+# 프롤로그 구역별 스크린샷 (창 모드, 영상 배경)
+godot --path . -- --prologue-shots <출력 폴더>
 ```
 
 ## 다음 단계 제안

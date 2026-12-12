@@ -1,0 +1,930 @@
+{
+ "formatVersion": 1,
+ "note": "tools/build_prologue_maps.py가 만든다. 손으로 고치지 않는다.",
+ "zones": [
+  {
+   "id": "01-blood-moon-approach",
+   "name": "붉은 달의 숲 입구",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/01-blood-moon-approach/loop.ogv",
+   "still": "res://assets/prologue/maps/01-blood-moon-approach/still.webp",
+   "videoSource": "01-blood-moon-approach.mp4",
+   "fps": 25,
+   "walk": [
+    507.18,
+    688.18
+   ],
+   "seam": [
+    [
+     0.0,
+     499.23
+    ],
+    [
+     348.07,
+     495.25
+    ],
+    [
+     646.41,
+     494.25
+    ],
+    [
+     895.03,
+     497.24
+    ],
+    [
+     1213.26,
+     496.24
+    ],
+    [
+     1640.88,
+     495.25
+    ],
+    [
+     1849.72,
+     499.23
+    ],
+    [
+     2159.01,
+     496.24
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "02-burning-village-gate",
+   "name": "불길에 휩싸인 숲 마을 성문",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/02-burning-village-gate/loop.ogv",
+   "still": "res://assets/prologue/maps/02-burning-village-gate/still.webp",
+   "videoSource": "02-burning-village-gate.gif",
+   "fps": 20,
+   "walk": [
+    515.14,
+    696.13
+   ],
+   "seam": [
+    [
+     0.0,
+     499.23
+    ],
+    [
+     154.14,
+     505.19
+    ],
+    [
+     427.62,
+     498.23
+    ],
+    [
+     671.27,
+     493.26
+    ],
+    [
+     1024.31,
+     488.29
+    ],
+    [
+     1213.26,
+     487.29
+    ],
+    [
+     1432.04,
+     492.27
+    ],
+    [
+     1650.83,
+     502.21
+    ],
+    [
+     1909.39,
+     500.22
+    ],
+    [
+     2159.01,
+     505.19
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "03-ash-choked-lane",
+   "name": "잿빛 숲 마을 골목",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/03-ash-choked-lane/loop.ogv",
+   "still": "res://assets/prologue/maps/03-ash-choked-lane/still.webp",
+   "videoSource": "03-ash-choked-lane.gif",
+   "fps": 20,
+   "walk": [
+    500.22,
+    691.16
+   ],
+   "seam": [
+    [
+     0.0,
+     485.3
+    ],
+    [
+     243.65,
+     479.34
+    ],
+    [
+     472.38,
+     484.31
+    ],
+    [
+     780.66,
+     490.28
+    ],
+    [
+     1074.03,
+     482.32
+    ],
+    [
+     1317.68,
+     481.33
+    ],
+    [
+     1501.66,
+     476.35
+    ],
+    [
+     1670.72,
+     482.32
+    ],
+    [
+     1859.67,
+     483.31
+    ],
+    [
+     2159.01,
+     490.28
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "04-panicked-market",
+   "name": "불붙은 숲 속 장터",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/04-panicked-market/loop.ogv",
+   "still": "res://assets/prologue/maps/04-panicked-market/still.webp",
+   "videoSource": "04-panicked-market.gif",
+   "fps": 20,
+   "walk": [
+    525.08,
+    695.14
+   ],
+   "seam": [
+    [
+     0.0,
+     511.16
+    ],
+    [
+     258.56,
+     514.14
+    ],
+    [
+     512.15,
+     501.22
+    ],
+    [
+     765.75,
+     490.28
+    ],
+    [
+     939.78,
+     495.25
+    ],
+    [
+     1168.51,
+     498.23
+    ],
+    [
+     1382.32,
+     496.24
+    ],
+    [
+     1571.27,
+     486.3
+    ],
+    [
+     1790.06,
+     504.2
+    ],
+    [
+     2008.84,
+     513.15
+    ],
+    [
+     2159.01,
+     514.14
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "05-butchers-corner",
+   "name": "잿불 속 도살자들의 작업장",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/05-butchers-corner/loop.ogv",
+   "still": "res://assets/prologue/maps/05-butchers-corner/still.webp",
+   "videoSource": "05-butchers-corner.gif",
+   "fps": 20,
+   "walk": [
+    505.19,
+    672.27
+   ],
+   "seam": [
+    [
+     0.0,
+     494.25
+    ],
+    [
+     232.71,
+     491.27
+    ],
+    [
+     437.57,
+     481.33
+    ],
+    [
+     639.45,
+     483.31
+    ],
+    [
+     805.52,
+     489.28
+    ],
+    [
+     1074.03,
+     491.27
+    ],
+    [
+     1262.98,
+     485.3
+    ],
+    [
+     1471.82,
+     485.3
+    ],
+    [
+     1690.61,
+     484.31
+    ],
+    [
+     1874.59,
+     481.33
+    ],
+    [
+     1998.9,
+     485.3
+    ],
+    [
+     2159.01,
+     494.25
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "06-burning-town-square",
+   "name": "숲에 둘러싸인 불타는 광장",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/06-burning-town-square/loop.ogv",
+   "still": "res://assets/prologue/maps/06-burning-town-square/still.webp",
+   "videoSource": "06-burning-town-square.gif",
+   "fps": 20,
+   "walk": [
+    494.25,
+    697.13
+   ],
+   "seam": [
+    [
+     0.0,
+     484.31
+    ],
+    [
+     298.34,
+     473.37
+    ],
+    [
+     525.08,
+     465.41
+    ],
+    [
+     770.72,
+     459.45
+    ],
+    [
+     909.94,
+     477.35
+    ],
+    [
+     1103.87,
+     480.33
+    ],
+    [
+     1272.93,
+     458.45
+    ],
+    [
+     1437.02,
+     465.41
+    ],
+    [
+     1611.05,
+     469.39
+    ],
+    [
+     1829.83,
+     464.42
+    ],
+    [
+     2028.73,
+     475.36
+    ],
+    [
+     2159.01,
+     483.31
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "07-burning-bell-tower",
+   "name": "불붙은 숲과 무너지는 종탑",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/07-burning-bell-tower/loop.ogv",
+   "still": "res://assets/prologue/maps/07-burning-bell-tower/still.webp",
+   "videoSource": "07-burning-bell-tower.gif",
+   "fps": 20,
+   "walk": [
+    486.3,
+    697.13
+   ],
+   "seam": [
+    [
+     0.0,
+     472.38
+    ],
+    [
+     243.65,
+     475.36
+    ],
+    [
+     493.26,
+     468.4
+    ],
+    [
+     696.13,
+     458.45
+    ],
+    [
+     919.89,
+     462.43
+    ],
+    [
+     1123.76,
+     464.42
+    ],
+    [
+     1412.15,
+     467.4
+    ],
+    [
+     1586.19,
+     468.4
+    ],
+    [
+     1829.83,
+     462.43
+    ],
+    [
+     1998.9,
+     472.38
+    ],
+    [
+     2159.01,
+     476.35
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "08-riverside-escape",
+   "name": "불타는 숲을 비추는 강변",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/08-riverside-escape/loop.ogv",
+   "still": "res://assets/prologue/maps/08-riverside-escape/still.webp",
+   "videoSource": "08-riverside-escape.gif",
+   "fps": 20,
+   "walk": [
+    495.25,
+    676.24
+   ],
+   "seam": [
+    [
+     0.0,
+     474.36
+    ],
+    [
+     232.71,
+     472.38
+    ],
+    [
+     467.4,
+     472.38
+    ],
+    [
+     686.19,
+     474.36
+    ],
+    [
+     914.92,
+     474.36
+    ],
+    [
+     1178.45,
+     477.35
+    ],
+    [
+     1362.43,
+     480.33
+    ],
+    [
+     1521.55,
+     482.32
+    ],
+    [
+     1730.39,
+     478.34
+    ],
+    [
+     1919.34,
+     482.32
+    ],
+    [
+     2159.01,
+     482.32
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  },
+  {
+   "id": "09-windswept-blood-moon-field",
+   "name": "붉은 달 아래 숲 속 들판",
+   "size": [
+    2160.0,
+    720.0
+   ],
+   "sourceScale": 0.994475,
+   "video": "res://assets/prologue/maps/09-windswept-blood-moon-field/loop.ogv",
+   "still": "res://assets/prologue/maps/09-windswept-blood-moon-field/still.webp",
+   "videoSource": "09-windswept-blood-moon-field.gif",
+   "fps": 25,
+   "walk": [
+    487.29,
+    668.29
+   ],
+   "seam": [
+    [
+     0.0,
+     469.39
+    ],
+    [
+     243.65,
+     462.43
+    ],
+    [
+     487.29,
+     459.45
+    ],
+    [
+     725.97,
+     464.42
+    ],
+    [
+     934.81,
+     469.39
+    ],
+    [
+     1143.65,
+     463.43
+    ],
+    [
+     1362.43,
+     465.41
+    ],
+    [
+     1561.33,
+     464.42
+    ],
+    [
+     1819.89,
+     466.41
+    ],
+    [
+     1969.06,
+     469.39
+    ],
+    [
+     2159.01,
+     468.4
+    ]
+   ],
+   "lighting": {
+    "preset": "prologue_fire",
+    "barel": {
+     "tintColor": [
+      1.06,
+      0.95,
+      0.87
+     ],
+     "tintStrength": 0.28,
+     "rimColor": [
+      1.0,
+      0.48,
+      0.14
+     ],
+     "rimStrength": 0.48,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    },
+    "viesa": {
+     "tintColor": [
+      1.04,
+      0.96,
+      0.89
+     ],
+     "tintStrength": 0.16,
+     "rimColor": [
+      1.0,
+      0.64,
+      0.22
+     ],
+     "rimStrength": 0.42,
+     "rimWidth": 2.0,
+     "lightDir": [
+      0.18,
+      -0.98
+     ]
+    }
+   }
+  }
+ ]
+}

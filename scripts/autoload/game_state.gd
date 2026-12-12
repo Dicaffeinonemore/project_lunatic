@@ -107,6 +107,7 @@ func _do_goto(screen: String, params: Dictionary) -> void:
 		"town": "res://scripts/scenes/town.gd",
 		"world_map": "res://scripts/scenes/world_map.gd",
 		"stage": "res://scripts/scenes/stage.gd",
+		"prologue": "res://scripts/prologue/prologue.gd",
 	}
 	var n = load(paths[screen]).new()
 	n.params = params

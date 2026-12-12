@@ -13,10 +13,11 @@ func _ready() -> void:
 	v.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	v.offset_left = -150.0
 	v.offset_right = 150.0
-	v.offset_top = -270.0
+	v.offset_top = -310.0
 	v.offset_bottom = -120.0
 	add_child(v)
-	v.add_child(UIKit.button("새로운 여정", _new_game, 300))
+	v.add_child(UIKit.button("프롤로그", _prologue, 300))
+	v.add_child(UIKit.button("새로운 여정 (프로토타입)", _new_game, 300))
 	var cont := UIKit.button("이어하기", _continue, 300)
 	cont.disabled = not GameState.has_save()
 	v.add_child(cont)
@@ -26,6 +27,10 @@ func _ready() -> void:
 		first = cont
 	if first != null:
 		first.grab_focus.call_deferred()
+
+
+func _prologue() -> void:
+	GameState.goto("prologue")
 
 
 func _new_game() -> void:

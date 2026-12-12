@@ -7,7 +7,8 @@ var current: Node = null
 func _ready() -> void:
 	GameState.main = self
 	var args := OS.get_cmdline_user_args()
-	for t in [["--smoke", "res://tests/smoke_test.gd"], ["--combat", "res://tests/combat_test.gd"], ["--shots", "res://tests/screenshot_tour.gd"]]:
+	for t in [["--smoke", "res://tests/smoke_test.gd"], ["--combat", "res://tests/combat_test.gd"], ["--shots", "res://tests/screenshot_tour.gd"],
+			["--prologue", "res://tests/prologue_test.gd"], ["--prologue-shots", "res://tests/prologue_test.gd"]]:
 		if args.has(t[0]):
 			add_child(load(t[1]).new())
 			return
