@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunatic Nights · 타이틀 시안</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#100c0c;color:#f4e8d9;font:15px/1.5 "Malgun Gothic",sans-serif}main{max-width:1540px;margin:auto;padding:4vw}h1{font:normal clamp(36px,4vw,66px) Georgia,serif;letter-spacing:-.035em;margin:0}header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;border-bottom:1px solid #67423b;padding-bottom:16px}p{color:#d6b9a5;margin:0}h2{font-weight:500;font-size:19px;margin:30px 0 12px}section{display:grid;grid-template-columns:1fr 1fr;gap:18px}img{width:100%;display:block;aspect-ratio:1672/941}a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}section a{cursor:zoom-in}section a:hover img,button:hover{outline:1px solid #ff755f}b{color:#ff8768;font:22px Georgia,serif;margin-right:12px}footer,nav{display:flex;justify-content:space-between;align-items:center;gap:12px}footer{margin-top:28px}span{display:block;margin-top:8px}dialog{background:#120e0d;color:inherit;border:1px solid #593933;width:min(96vw,152vh,1710px);padding:10px}dialog::backdrop{background:#080405ef}nav{padding:12px 4px 2px;flex-wrap:wrap}button{background:#281b18;padding:6px 14px;border:0}#label{flex:1} @media(max-width:700px){section{grid-template-columns:1fr}nav{font-size:12px;gap:6px}button{padding:6px}#label{flex-basis:100%}}
+</style>
+<main><header><h1>Lunatic Nights</h1><p>타이틀 시안 6종과 3번·6번 수정안　·　이미지를 누르면 확대됩니다.</p></header>
+<h2>붉은 달 아래 바렐</h2><section><a href="01-moon-serif.png"><img src="01-moon-serif.png" alt="01　붉은 달 아래 바렐 · 구 타이틀풍 세리프"><span><b>01</b>구 타이틀풍 세리프</span></a><a href="02-moon-display.png"><img src="02-moon-display.png" alt="02　붉은 달 아래 바렐 · 스테이지 카드풍 대문자"><span><b>02</b>스테이지 카드풍 대문자</span></a></section>
+<h2>마주 보는 바렐과 비에사</h2><section><a href="03-facing-serif.png"><img src="03-facing-serif.png" alt="03　마주 보는 바렐과 비에사 · 구 타이틀풍 세리프"><span><b>03</b>구 타이틀풍 세리프</span></a><a href="04-facing-display.png"><img src="04-facing-display.png" alt="04　마주 보는 바렐과 비에사 · 스테이지 카드풍 대문자"><span><b>04</b>스테이지 카드풍 대문자</span></a></section>
+<h2>등을 맞댄 바렐과 비에사</h2><section><a href="05-back-serif.png"><img src="05-back-serif.png" alt="05　등을 맞댄 바렐과 비에사 · 구 타이틀풍 세리프"><span><b>05</b>구 타이틀풍 세리프</span></a><a href="06-back-display.png"><img src="06-back-display.png" alt="06　등을 맞댄 바렐과 비에사 · 스테이지 카드풍 대문자"><span><b>06</b>스테이지 카드풍 대문자</span></a></section>
+<h2 id="compare-03">3번 시안 배경 채도 비교</h2>
+<section>
+<a href="03-facing-serif.png"><img src="03-facing-serif.png" alt="03　원본"><span><b>03</b>원본</span></a>
+<a href="03b-facing-muted.png"><img src="03b-facing-muted.png" alt="03B　배경 채도를 낮춘 수정안"><span><b>03B</b>배경 채도를 낮춘 수정안</span></a>
+</section>
+<h2 id="compare-06">6번 시안 배경 채도 비교</h2>
+<section>
+<a href="06-back-display.png"><img src="06-back-display.png" alt="06　원본"><span><b>06</b>원본</span></a>
+<a href="06b-back-muted.png"><img src="06b-back-muted.png" alt="06B　배경 채도를 낮춘 수정안"><span><b>06B</b>배경 채도를 낮춘 수정안</span></a>
+</section>
+<footer><a href="../title-en.png">구 타이틀 원본 보기 ↗</a><p>1672 × 941 PNG</p></footer></main>
+<dialog><img id="large" alt=""><nav><a id="label"></a><button id="prev">← 이전</button><button id="next">다음 →</button><button id="closeView">닫기</button></nav></dialog>
+<script>
+const pictures=[...document.querySelectorAll('section img')], dialog=document.querySelector('dialog'), big=document.querySelector('#large'), label=document.querySelector('#label')
+let current=0
+function show(i){
+ current=(i+pictures.length)%pictures.length
+ const pic=pictures[current]
+ big.src=label.href=pic.src
+ big.alt=pic.alt
+ label.textContent=pic.alt+'　↗'
+ if(!dialog.open) dialog.showModal()
+}
+pictures.forEach((pic,i)=>pic.parentElement.onclick=e=>{e.preventDefault();show(i)})
+document.querySelector('#prev').onclick=()=>show(current-1)
+document.querySelector('#next').onclick=()=>show(current+1)
+document.querySelector('#closeView').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+</script>
+</html>

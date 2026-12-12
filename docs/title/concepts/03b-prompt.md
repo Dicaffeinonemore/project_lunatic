@@ -1,0 +1,6 @@
+# 03B 배경 채도 조정
+
+내장 이미지 생성 도구로 `03-facing-serif.png`를 편집했습니다.
+
+Precise local color correction of the provided image. One edit ONLY: moderately lower the COLOR SATURATION of the background scenery so the two foreground characters stand out. Use a selective background saturation adjustment of approximately minus 38 percent, especially on the big RED MOON AT THE TOP of the sky, red sky and clouds, distant castle, bridge, distant rocks, fog, lake and red reflections below. Keep a muted dusty crimson hue with visible red still present, NOT grayscale. No changes to luminance, contrast, detail or sharpness. No darkening or blur.
+LOCK all foreground pixels: preserve the original full vivid red color and intensity of the knight's flowing cape and glowing eye on the left and the elf's vivid red hair, skin tones, armor, quiver on the right. Keep every edge and line of these characters exactly as in the original image. Preserve unchanged the complete centered logo "Lunatic Nights" with the SMALL bright saturated RED circular medallion and its black knight silhouette between the words, red underline, star flare and "PRESS START" with its red ornaments. Only the large moon at the very top is scenery. No redrawing, no changes to faces, lettering, typography, logos, objects, locations, scale or composition. Same full original uncropped 1672x941 landscape image.
