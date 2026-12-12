@@ -1,9 +1,10 @@
 class_name Hud
 extends Control
 ## 화면을 최대한 가리지 않는 간소화 HUD.
-## 좌상단: 직업·레벨·HP/MP/EXP 얇은 바  /  좌하단: 스킬 3칸  /  우하단: 퀵슬롯
+## 좌상단: 석상·레벨·목숨·HP/MP·스킬  /  좌하단: 직업·골드·경험치  /  우하단: 퀵슬롯
 ## 상단 중앙: 보스 체력(보스전에만)  /  우측: 콤보 카운터(때릴 때만)
 
+var player_hud := preload("res://scripts/ui/player_hud.gd").new()
 var stage = null
 var player: Player = null
 var mode := "stage"
@@ -23,6 +24,7 @@ var last_ms := 0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	last_ms = Time.get_ticks_msec()
 
 
@@ -80,7 +82,6 @@ func _draw() -> void:
 	if player != null and is_instance_valid(player):
 		_draw_status()
 		if mode == "stage":
-			_draw_skills(vs)
 			_draw_quickslot(vs)
 			_draw_combo(vs)
 	if mode == "stage" and stage != null:
@@ -117,48 +118,16 @@ func _vignette(vs: Vector2) -> void:
 
 
 func _draw_status() -> void:
-	var x := 18.0
-	var y := 16.0
-	_txt(Vector2(x, y + 13), "%s  Lv.%d" % [GameState.class_title(), GameState.level], 15, Color(0.93, 0.86, 0.72))
+	player_hud.draw_player(self, Vector2(18, 14), player, hp_ghost)
 	var g := GameState.gold
+	var y := size.y - 24.0
 	if mode == "stage" and stage != null:
 		g += int(stage.run_gold)
-	_txt(Vector2(x, y + 13), "%d G" % g, 13, Color(1.0, 0.83, 0.42), HORIZONTAL_ALIGNMENT_RIGHT, 236.0)
-	var w := 236.0
-	_bar(Rect2(x, y + 22, w, 9), player.hp / maxf(player.max_hp, 1.0), Color(0.75, 0.12, 0.14), hp_ghost)
-	_bar(Rect2(x, y + 35, w * 0.82, 6), player.mp / maxf(player.max_mp, 1.0), Color(0.22, 0.4, 0.9))
-	draw_rect(Rect2(x, y + 45, w, 2), Color(0, 0, 0, 0.5))
-	draw_rect(Rect2(x, y + 45, w * float(GameState.xp) / float(maxi(1, GameState.xp_to_next())), 2), Color(0.9, 0.78, 0.4, 0.8))
-	if mode == "stage" and stage != null and stage.chain > 0:
-		_txt(Vector2(x, y + 64), "연속 진행 x%.2f" % (1.0 + 0.25 * float(stage.chain)), 12, Color(1.0, 0.6, 0.4, 0.8))
-
-
-func _draw_skills(vs: Vector2) -> void:
-	var keys := ["U", "I", "O"]
-	var s := 40.0
-	var x0 := 18.0
-	var y0 := vs.y - s - 18.0
-	for i in 3:
-		var r := Rect2(x0 + float(i) * (s + 6.0), y0, s, s)
-		draw_rect(r, Color(0.04, 0.03, 0.05, 0.75))
-		if i < player.skills.size():
-			var id: String = player.skills[i]
-			var sd: Dictionary = DB.SKILLS[id]
-			var cd: float = player.cooldowns.get(id, 0.0)
-			var ok: bool = player.mp >= float(sd["mp"])
-			var name_s: String = sd["name"]
-			var col := player._slash_color()
-			draw_rect(r.grow(-3.0), Color(col.r * 0.35, col.g * 0.25, col.b * 0.3, 0.9))
-			_txt(Vector2(r.position.x, r.position.y + 28), name_s.substr(0, 1), 20, Color(1, 0.95, 0.85) if ok else Color(0.6, 0.5, 0.5), HORIZONTAL_ALIGNMENT_CENTER, s)
-			if cd > 0.0:
-				var ratio := cd / float(sd["cd"])
-				draw_rect(Rect2(r.position, Vector2(s, s * ratio)), Color(0, 0, 0, 0.65))
-				_txt(Vector2(r.position.x, r.position.y + 26), "%.0f" % ceilf(cd), 15, Color(1, 1, 1, 0.9), HORIZONTAL_ALIGNMENT_CENTER, s)
-			draw_rect(r, Color(0.6, 0.48, 0.3, 0.8) if ok else Color(0.5, 0.15, 0.15, 0.8), false, 1.0)
-		else:
-			draw_rect(r, Color(0.3, 0.26, 0.24, 0.5), false, 1.0)
-			_txt(Vector2(r.position.x, r.position.y + 26), "-", 14, Color(0.5, 0.45, 0.42, 0.6), HORIZONTAL_ALIGNMENT_CENTER, s)
-		_txt(Vector2(r.position.x + 3, r.position.y + 12), keys[i], 10, Color(0.85, 0.8, 0.7, 0.8))
+		if stage.chain > 0:
+			_txt(Vector2(18, y - 20), "연속 진행 x%.2f" % (1.0 + 0.25 * float(stage.chain)), 12, Color(1.0, 0.6, 0.4, 0.8))
+	_txt(Vector2(18, y), GameState.class_title(), 13, Color(0.93, 0.86, 0.72))
+	_txt(Vector2(18, y), "%d G" % g, 13, Color(1.0, 0.83, 0.42), HORIZONTAL_ALIGNMENT_RIGHT, 152)
+	_bar(Rect2(18, y + 5, 152, 2), float(GameState.xp) / maxi(1, GameState.xp_to_next()), Color(0.9, 0.78, 0.4))
 
 
 func _draw_quickslot(vs: Vector2) -> void:

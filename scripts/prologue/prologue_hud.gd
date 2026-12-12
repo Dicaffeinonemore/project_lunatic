@@ -1,12 +1,14 @@
 extends Control
 ## 프롤로그 HUD: 영웅 체력, 정예 체력, 구역 이름, GO 표시, 안내 줄, 컷신 자리 카드, 일시정지, 페이드.
 
+var player_hud := preload("res://scripts/ui/player_hud.gd").new()
 var stage = null
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 func _process(_dt: float) -> void:
@@ -20,20 +22,15 @@ func _draw() -> void:
 	var f: Font = GameState.font
 	var t: float = stage.elapsed
 
-	# 영웅 체력
-	for k in stage.heroes.size():
-		var h: Fighter = stage.heroes[k]
-		var p := Vector2(24.0 + 300.0 * k, 22.0)
-		var who := "%dP" % (k + 1)
-		if k == 1 and stage.p2_pad < 0:
-			who = "AI"
-		draw_string_outline(f, p + Vector2(0, 14), "%s  %s" % [who, h.kit["name"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(0, 0, 0, 0.8))
-		draw_string(f, p + Vector2(0, 14), "%s  %s" % [who, h.kit["name"]], HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(0.95, 0.88, 0.75))
-		var bar := Rect2(p + Vector2(0, 22), Vector2(240, 10))
-		draw_rect(bar, Color(0, 0, 0, 0.65))
-		var ratio: float = h.hp / h.max_hp
-		draw_rect(Rect2(bar.position + Vector2(1, 1), Vector2((bar.size.x - 2) * ratio, bar.size.y - 2)),
-			Color(0.45, 0.45, 0.45) if h.dead else Color(0.82, 0.2, 0.16))
+	if stage.mode != "card":
+		for k in stage.heroes.size():
+			var p := Vector2(18 + 218 * k, 14)
+			player_hud.draw_hero(self, p, stage.heroes[k])
+			if stage.heroes.size() > 1:
+				var who := "1P" if k == 0 else ("AI" if stage.p2_pad < 0 else "2P")
+				var label_pos := p + Vector2(126, 59)
+				draw_string_outline(f, label_pos, who, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color.BLACK)
+				draw_string(f, label_pos, who, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("ffe6aa"))
 
 	# 정예 체력
 	var e: Fighter = stage.elite()
