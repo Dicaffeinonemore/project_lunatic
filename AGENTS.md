@@ -22,7 +22,8 @@
 - **밀도와 배율 분리:** 아틀라스 픽셀 밀도는 게임플레이 크기와 따로 관리한다. 화면 크기는 노드 `scale` = `height ÷ 원본 캐릭터 픽셀 키`로 맞추고, `height`, `radius` 같은 게임플레이 값을 그림에 맞춰 바꾸지 않는다.
 - **최고 원본 사용:** 가장 좋은 원본으로 만든다. 원본은 `source_art/`(git 밖)에 있고, 출처와 백업 위치는 `docs/asset-sources.md`에 있다. 원본에 디테일이 있으면 월드 픽셀 1개당 원본 픽셀을 최소 2개 유지한다(키 90 캐릭터라면 원본 캐릭터 키 180px 이상). 그보다 작은 원본은 가진 픽셀을 그대로 쓰고, 그 한계를 아틀라스 메타데이터나 커밋 메시지에 기록한다.
 - **메타데이터 재생성:** 원본 그림이나 프레임 순서가 바뀌면 아틀라스 메타데이터(프레임 영역, 기준점, 프레임 순서)를 빌드 스크립트로 다시 만든다. 손으로 고치지 않는다. 아틀라스 빌드 도구를 만들면 이 문서에 경로를 적는다. 구 프로젝트(`streamlit_practice`, 태그 `legacy-final`)의 `tools/build-enemy-detail.py`를 참고해 이식할 수 있다.
-  - 영웅 아틀라스: `python tools/build_hero_atlas.py` → `assets/characters/heroes/frames.json`, `art/*.webp` (월드 1px당 2px)
+  - 영웅 아틀라스: `python tools/build_hero_atlas.py [--hero viesa]` → `assets/characters/heroes/frames.json`, `art/*.webp` (월드 1px당 2px). 비에사 4차 장은 `tools/sprite_cleanup.py`로 머리카락 둘레 회색 얼룩을 지운 뒤 담는다
+  - 비에사 흑월난사 미리보기: `python tools/build_viesa_ult_gif.py` → `docs/previews/viesa-ult.gif`
   - 프롤로그 배경: `python tools/build_prologue_maps.py` → `assets/prologue/maps/` (구역별 반복 영상 `loop.ogv`, 정지 화면 `still.webp`, `zones.json`)
 - **판정은 월드 단위:** 애니메이션 타이밍(`DB`의 `t` 등), 피격·공격 판정(`DB`의 `reach`, 공격 코드의 깊이 폭, 액터의 `radius`, `height`)은 월드 단위로 유지하고 스프라이트 크기에서 계산하지 않는다. 그림 교체로 이 값이 바뀌면 안 된다.
 - **검증:** 새 그림을 이전과 같은 화면 크기에서 확인한다.

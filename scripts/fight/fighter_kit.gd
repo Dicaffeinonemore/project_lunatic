@@ -6,6 +6,8 @@ extends RefCounted
 ## 공격 하나:
 ##   clip   그릴 클립 (영웅: frames.json 클립 이름 / 임시 적: 팔 동작만)
 ##   ms     전체 길이,  hit [시작, 끝] 판정이 살아 있는 구간
+##   hits   여러 번 맞히는 공격: [{at: [시작, 끝], (dmg, kb, knockdown 등 이 구간만 바꿀 값)}, ...]
+##          구간마다 같은 대상을 다시 맞힐 수 있다. hits가 있으면 hit는 쓰지 않는다
 ##   reach  [앞쪽 최소, 최대] 몸 중심에서 바라보는 방향으로 잰 거리,  depth 깊이(y) 허용 폭
 ##   chain  이 시점부터 다음 타로 넘어갈 수 있다 (콤보 공격만)
 ##   lunge  [속도, 끝 ms] 공격하며 앞으로 미끄러지는 거리
@@ -34,26 +36,44 @@ const KITS := {
 		"air": {"clip": "air", "ms": 400, "hit": [70, 220], "reach": [-10, 130], "depth": 40,
 			"dmg": 14.0, "kb": 160.0, "stun": 0.3},
 	},
-	# 비에사: 뼈대에서는 근접 4연타만 쓴다 (사격·함정·필살기는 다음 단계)
+	# 비에사 (4차 도안): 근접 3연타 melee1 → melee1_2 → melee3, 날아차기, 차지 샷, 필살기 흑월난사.
+	# 판정 시점은 tools/build_hero_atlas.py VIESA 표의 장 순서에서 왔다 (클립 장을 ms에 고르게 나눈다).
 	"viesa": {
 		"name": "비에사", "art": "viesa", "team": 0,
 		"hp": 260.0, "height": 131.0, "radius": 24.0,
 		"walk": 255.0, "walk_depth": 175.0, "run": 470.0, "jump": 1000.0,
 		"dash": {"ms": 280, "speed": 680.0, "invuln_ms": 200},
-		"down_ms": 1300, "down_land_frame": 9,
-		"idle_ms": 1333, "walk_ms": 800, "run_ms": 800,
+		# 넘어짐 클립 17장: 0~2 쓰러짐 → 3번 장(시트 12번)에서 바닥에 닿는다
+		"down_ms": 1300, "down_land_frame": 3,
+		# 대기 49장은 원래 속도(21fps)로, 걷기 21장·달리기 26장은 16fps로 재생한다
+		"idle_ms": 2333, "walk_ms": 1313, "run_ms": 1625, "walk_fps": 16.0, "run_fps": 16.0,
 		"combo": [
-			{"clip": "slash1", "ms": 360, "hit": [130, 180], "reach": [-10, 105], "depth": 32,
-				"dmg": 9.0, "kb": 90.0, "stun": 0.3, "chain": 180, "lunge": [70.0, 120]},
-			{"clip": "slash2", "ms": 300, "hit": [100, 150], "reach": [-10, 105], "depth": 32,
-				"dmg": 9.0, "kb": 90.0, "stun": 0.3, "chain": 160, "lunge": [70.0, 100]},
-			{"clip": "kick", "ms": 300, "hit": [110, 160], "reach": [-10, 100], "depth": 32,
-				"dmg": 10.0, "kb": 120.0, "stun": 0.32, "chain": 170},
-			{"clip": "slash4", "ms": 560, "hit": [230, 300], "reach": [-10, 130], "depth": 40,
-				"dmg": 20.0, "kb": 280.0, "knockdown": true, "lunge": [110.0, 220]},
+			# 1타 11장(38ms): 주먹 두 번. 3번 장(시트 8번)과 8번 장(시트 18번)에 맞는다
+			{"clip": "combo0", "ms": 420, "reach": [-10, 105], "depth": 32,
+				"hits": [{"at": [100, 170]}, {"at": [290, 350]}],
+				"dmg": 6.0, "kb": 70.0, "stun": 0.3, "chain": 330, "lunge": [60.0, 100]},
+			# 2타 10장(33ms): 2~5번 장(시트 5~8번)이 팔을 뻗은 장
+			{"clip": "combo1", "ms": 330, "hit": [80, 180], "reach": [-10, 110], "depth": 32,
+				"dmg": 10.0, "kb": 110.0, "stun": 0.34, "chain": 190, "lunge": [70.0, 110]},
+			# 3타 17장(37.6ms): 3~4번 장 돌려차기 → 7~8번 장 높이 차기(시트 13~14번)
+			{"clip": "combo2", "ms": 640, "hit": [140, 360], "reach": [-15, 135], "depth": 40,
+				"dmg": 20.0, "kb": 280.0, "knockdown": true, "lunge": [110.0, 260]},
 		],
-		"air": {"clip": "air_melee", "ms": 420, "hit": [100, 240], "reach": [-10, 115], "depth": 38,
+		# 날아차기 14장(30ms): 6~10번 장(시트 15~19번)이 회전 발차기
+		"air": {"clip": "air", "ms": 420, "hit": [170, 340], "reach": [-10, 125], "depth": 38,
 			"dmg": 12.0, "kb": 150.0, "stun": 0.3},
+		# 차지 샷: 활을 당긴 뒤(draw_ms) 단계를 하나씩 모은다(stage_ms씩 3단계). 모으는 동안 charge_loop
+		# (시트 10~19번)를 반복하고, 단계마다 loop_fps로 빨라진다. 3단계가 차면 저절로 쏜다(release).
+		# 화살은 앞으로 곧게 꿰뚫는다: reach 안의 같은 깊이 적을 모두 맞힌다.
+		"charge": {"draw_ms": 375, "stage_ms": 450, "loop_fps": [12.0, 20.0, 30.0], "cooldown": 1.0,
+			"release": {"clip": "charge_release", "ms": 375, "hit": [0, 90], "reach": [0, 720], "depth": 36,
+				"dmg": 45.0, "kb": 320.0, "knockdown": true, "beam": true}},
+		# 필살기 흑월난사 25장(15fps, 66.7ms): 13~19번 장 공중 난사 → 20~22번 장 거대한 화살.
+		# 쓰는 동안 무적. 앞쪽 넓은 땅을 여러 번 맞히고 마지막 화살이 넘어뜨린다.
+		"ult": {"clip": "ult", "ms": 1667, "cooldown": 12.0, "invuln": true,
+			"reach": [-40, 280], "depth": 70, "dmg": 10.0, "kb": 60.0, "stun": 0.4,
+			"hits": [{"at": [800, 860]}, {"at": [930, 990]}, {"at": [1060, 1120]},
+				{"at": [1270, 1420], "dmg": 40.0, "kb": 340.0, "knockdown": true}]},
 	},
 	# ---- 임시 적 (fig.gd 절차적 그림). 적 에셋을 적용할 때 그림만 바꾸고 판정 값은 유지한다 ----
 	"bandit_sword": {

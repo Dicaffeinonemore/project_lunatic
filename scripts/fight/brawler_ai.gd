@@ -47,6 +47,20 @@ func update(f: Fighter, dt: float) -> void:
 		_side = -_side
 		spot.x = target.position.x + float(_side) * pref
 	var dx := absf(f.position.x - target.position.x)
+	var dy := absf(f.position.y - target.position.y)
+	if f.st == "free" and _cooldown <= 0.0 and f.arena.may_attack(f):
+		# 필살기: 앞쪽 가까이에 둘 이상 모였을 때. 차지 샷: 같은 줄에서 떨어져 있을 때
+		if f.kit.has("ult") and f.ult_cd <= 0.0 and _foes_ahead(f, target, 260.0, 60.0) >= 2:
+			aim_x = 1 if target.position.x > f.position.x else -1
+			f.facing = aim_x
+			ult = true
+			return
+		if f.kit.has("charge") and f.skill_cd <= 0.0 and dx > 220.0 and dx < 600.0 and dy < 16.0 \
+				and randf() < 0.02:
+			aim_x = 1 if target.position.x > f.position.x else -1
+			skill = true
+			_cooldown = 1.0
+			return
 	var in_range := dx > pref - 45.0 and dx < pref + 25.0 and absf(f.position.y - target.position.y) < 16.0
 	aim_x = 1 if target.position.x > f.position.x else -1
 	if in_range:
@@ -56,6 +70,16 @@ func update(f: Fighter, dt: float) -> void:
 			_cooldown = randf_range(float(cd[0]), float(cd[1]))
 	else:
 		_steer(f, spot, 8.0)
+
+
+func _foes_ahead(f: Fighter, target: Fighter, reach: float, depth: float) -> int:
+	var dir := signf(target.position.x - f.position.x)
+	var n := 0
+	for o: Fighter in f.arena.foes_of(f):
+		var d := (o.position.x - f.position.x) * dir
+		if not o.dead and d > -20.0 and d < reach and absf(o.position.y - f.position.y) < depth:
+			n += 1
+	return n
 
 
 func _steer(f: Fighter, goal: Vector2, dead_zone: float) -> void:

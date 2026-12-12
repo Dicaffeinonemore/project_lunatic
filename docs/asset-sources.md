@@ -1,7 +1,7 @@
 # 에셋 출처
 
 구 프로젝트 `streamlit_practice`(GitHub `Lunatic_nights`, 태그 `legacy-final`)에서 2026-12-11에 옮긴 에셋의 출처와 상태를 적는다.
-바렐·비에사는 구 게임 최종판(v1.76) 기준이다. 바탕화면의 더 새로운 버전(바렐 5차, 비에사 4차)은 아직 옮기지 않았다.
+바렐은 구 게임 최종판(v1.76) 기준이다. 비에사는 2026-12-12에 바탕화면의 4차 도안으로 바꿨다. 바렐 5차는 아직 옮기지 않았다.
 
 ## 저장 위치
 
@@ -22,15 +22,16 @@
 |---|---|---|
 | `frames.json` | 바렐·비에사 클립별 장 배치 (페이지, 영역, 발 기준점). `pixelScale` 0.5 = 월드 1px당 아틀라스 2px, `standHeight` = 서 있는 키(월드) | 2026-12-12 `tools/build_hero_atlas.py`로 다시 만듦 |
 | `art/barel-0~5.webp` | 바렐 대기·걷기·달리기·대시·점프·콤보·점프 공격·피격·넘어짐·잡기·검기 등 17클립 | 같음 |
-| `art/viesa-0~7.webp` | 비에사 32클립 | 같음 |
-| `art/viesa-black-moon-volley.png/.json` | 비에사 필살기 흑월 난사 | 같은 곳 |
+| `art/viesa-0~10.webp` | 비에사 4차 도안 27클립 (대기·걷기·달리기·대시·점프·날아차기·피격·넘어짐·사망·3연타·차지 샷·흑월난사, 다음 단계용 사격·연사·함정·잡기·백플립·두루마리·melee2) | 2026-12-12 4차 원본으로 다시 만듦 |
 | `rika/*.png`, `rika/frames.json` | 바렐 회전 베기(whirl)·견제 찌르기(thrust)·대시 찌르기·흑월참 1~3 | `godot/phase14/movesets/rika/` |
 
 만든 도구: 위 아틀라스는 모두 AutoSprite 시트로 만들었다. `rika/`라는 이름은 구 프로젝트의 처리 도구 이름(`build-barel-rika.py`)이고, 원본 6장은 바탕화면 `바렐 4차\varel autosprite`의 AutoSprite 시트와 바이트 단위로 같다(2026-12-11 해시 비교). `source_art/heroes/barel/rika-source/`의 나머지 시트(2026-11-05~06의 10f 시트들과 `o키 16f`, `u키 14f` 등)는 Rika AI 출력물이거나 출처가 확인되지 않았으며, 게임용 아틀라스에 쓰이지 않는다. 출시 빌드에 넣지 않는다(`docs/RELEASE_PLAN.md`).
 
 2026-12-12: `tools/build_hero_atlas.py`(구 `build-hero-movesets.py` 이식)로 아래 원본에서 다시 만들었다. 새 해상도(1280×720)에서 바렐 키 136.3·비에사 130.6을 월드 1px당 2px로 담는다(원본 서 있는 키 468·508px라 밀도 충분).
 구 v1.76 페이지 중 두루마리 시전(`barel-cast`, `viesa-cast`, `cast` 클립)은 다른 도구(`build-hero-scroll-cast.py`)가 덧붙이던 것이라 이번 빌드에 없다. 필요해지면 그 도구도 옮긴다. 이전 페이지는 git 기록(커밋 `d2617f2`)에 있다.
-`rika/`와 `art/viesa-black-moon-volley.*`는 아직 구 프로젝트 기준 경로의 메타데이터 그대로다.
+`rika/`는 아직 구 프로젝트 기준 경로의 메타데이터 그대로다. 구 흑월 난사 효과 시트(`art/viesa-black-moon-volley.*`)는 4차 `viesa_ult` 시트가 화살까지 그려 있어 지웠다(커밋 `324ce3c`까지 있음).
+
+2026-12-12 비에사 4차: AutoSprite가 머리카락 다발 사이를 회색으로 칠하거나 머리 둘레에 반투명 회색·검붉은 막을 남겨, 빌드가 `tools/sprite_cleanup.py`로 지운다(머리카락에 둘러싸인 불투명 회색 덩어리, 몸에서 떨어진 작은 회색 막, 머리카락 가까이의 어두운 막). 연기·소용돌이·바람 같은 큰 효과는 남긴다. 원본 서 있는 키 613px(월드 1px당 4.7px).
 동작 타이밍(판정 ms)은 `tools/legacy/heroes/barel-rika.js`, `tools/legacy/heroes/godot/*.gd`와 구 저장소 `patch_note/patch_1.76.txt`에 있다.
 
 ### 원본 — `source_art/heroes/`
@@ -40,7 +41,8 @@
 | `barel/autosprite-4th-zip/varel autosprite.zip` | 바렐 4차 AutoSprite 시트 (`build-hero-movesets.py`의 첫 번째 인자) | 바탕화면 `바렐 에셋\바렐 4차` |
 | `barel/autosprite-overrides/` | ZIP보다 우선하는 2차 시트: 1타 22f, 2,3타 25f, 달리기 25f, 점프 공격 20f, 뇌격(두루마리) | 구 프로젝트 폴더 `assets/barel/autosprite` (git 미추적), 바탕화면 4차 `varel autosprite` 폴더 |
 | `barel/rika-source/` | 회전 베기·견제 찌르기·흑월참 원본 (`build-barel-rika.py`) | 구 프로젝트 폴더 `assets/barel/rika-source` (git 미추적) |
-| `viesa/autosprite-2nd-zip/viesa autosprite.zip`, `viesa_ult.zip` | 비에사 2차 도안 AutoSprite 시트 (`build-hero-movesets.py`의 두 번째 인자) | 바탕화면 `비에사 에셋\2차 도안` |
+| `viesa/autosprite-4th/<동작>/spritesheet.png, atlas.json` | 비에사 4차 도안 AutoSprite 내보내기 27동작 (지금 아틀라스의 원본, `build_hero_atlas.py`의 `--viesa-dir`). 같은 폴더의 `frames/` 낱장은 복사하지 않았다. `lightning scroll`, `scroll cast v2/v3`은 크기 기준이 달라 아직 쓰지 않는다 | 바탕화면 `비에사 에셋\4차 도안\Viesa-spritesheet` |
+| `viesa/autosprite-2nd-zip/viesa autosprite.zip`, `viesa_ult.zip` | (이전) 비에사 2차 도안 AutoSprite 시트 (`build-hero-movesets.py`의 두 번째 인자) | 바탕화면 `비에사 에셋\2차 도안` |
 | `viesa/autosprite-overrides/` | 달리기 23f, 흑월 난사 22f, 뇌격 두루마리 | 구 프로젝트 폴더 `assets/viesa/autosprite` (git 미추적) |
 | `viesa/lightning-scroll/` | 뇌격 두루마리 시전 원본 | 구 저장소 `assets_src/viesa/lightning-scroll` |
 

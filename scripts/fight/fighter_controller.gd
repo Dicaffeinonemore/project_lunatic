@@ -9,6 +9,8 @@ var run_tap := 0           ## 이번 프레임에 같은 방향을 두 번 눌�
 var attack := false        ## 이번 프레임에 눌렀는가 (눌린 순간만)
 var jump := false
 var dash := false
+var skill := false         ## 기술 (비에사: 차지 샷)
+var ult := false           ## 필살기 (비에사: 흑월난사)
 
 
 func update(_f: Fighter, _dt: float) -> void:
@@ -19,4 +21,6 @@ func clear_presses() -> void:
 	attack = false
 	jump = false
 	dash = false
+	skill = false
+	ult = false
 	run_tap = 0

@@ -5,3 +5,6 @@
 
 # 원본 아트 (용량이 커서 git 밖에 둔다. 출처: docs/asset-sources.md)
 /source_art/
+
+# 파이썬 도구 캐시
+__pycache__/

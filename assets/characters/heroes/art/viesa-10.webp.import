@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv432mx1q7jur"
-path="res://.godot/imported/viesa-black-moon-volley.png-b0aae13af47a5fcf5e77c891c4a64787.ctex"
+uid="uid://cgmm0qmuqxwuo"
+path="res://.godot/imported/viesa-10.webp-a4c7af76011b8443c0f3d745e40d3810.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/heroes/art/viesa-black-moon-volley.png"
-dest_files=["res://.godot/imported/viesa-black-moon-volley.png-b0aae13af47a5fcf5e77c891c4a64787.ctex"]
+source_file="res://assets/characters/heroes/art/viesa-10.webp"
+dest_files=["res://.godot/imported/viesa-10.webp-a4c7af76011b8443c0f3d745e40d3810.ctex"]
 
 [params]
 

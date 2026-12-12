@@ -32,13 +32,14 @@ var vz := 0.0
 var air_vel := Vector2.ZERO
 var knock := Vector2.ZERO
 
-var st := "free"         ## free, dash, jump, attack, air_attack, hurt, launched, down, dead
+var st := "free"         ## free, dash, jump, attack, air_attack, charge, hurt, launched, down, dead
 var st_t := 0.0
 var anim_t := 0.0
 var attack: Dictionary = {}
 var combo_i := 0
 var buffered := false
 var hit_done: Array = []
+var hit_win := -1         ## 지금 열린 판정 구간 (hits가 있는 공격)
 var hurt_len := 0.3
 var juggle := 0
 var poise := 0.0
@@ -50,6 +51,11 @@ var moving := false
 var running := false
 var run_dir := 0
 var dash_dir := 1
+var charge_stage := 0    ## 차지 샷에서 모은 단계 (0 = 활을 당기는 중)
+var charge_loop := 0.0   ## 모으기 반복 클립의 진행 (바퀴 수). 단계마다 속도가 바뀌어 따로 쌓는다
+var skill_cd := 0.0      ## 차지 샷 재사용 대기 (초)
+var ult_cd := 0.0        ## 필살기 재사용 대기 (초)
+var beam_t := 0.0        ## 차지 샷 화살 줄기를 그리는 남은 시간
 
 var body: Node2D
 var body_mat: ShaderMaterial = null
@@ -103,6 +109,9 @@ func step(dt: float) -> void:
 	invuln = maxf(0.0, invuln - dt)
 	flash = maxf(0.0, flash - dt)
 	last_hit_age += dt
+	skill_cd = maxf(0.0, skill_cd - dt)
+	ult_cd = maxf(0.0, ult_cd - dt)
+	beam_t = maxf(0.0, beam_t - dt)
 	st_t += dt
 	anim_t += dt
 	if ctrl != null and not dead:
@@ -112,6 +121,7 @@ func step(dt: float) -> void:
 		"dash": _step_dash(dt)
 		"jump", "air_attack": _step_air(dt)
 		"attack": _step_attack(dt)
+		"charge": _step_charge(dt)
 		"hurt":
 			if st_t >= hurt_len:
 				_enter("free")
@@ -133,6 +143,7 @@ func step(dt: float) -> void:
 func _enter(state: String) -> void:
 	st = state
 	st_t = 0.0
+	charge_stage = 0
 	if state == "free":
 		attack = {}
 		combo_i = 0
@@ -164,6 +175,14 @@ func _step_free(dt: float) -> void:
 		# 영웅은 콤보 1타부터, 적은 가진 공격 중 하나
 		var list := _combo_list()
 		_start_attack(list[0] if kit.has("combo") else list.pick_random(), 0)
+	elif ctrl.ult and kit.has("ult") and ult_cd <= 0.0:
+		var u: Dictionary = kit["ult"]
+		ult_cd = float(u.get("cooldown", 10.0))
+		_start_attack(u, 0)
+		if u.get("invuln", false):
+			invuln = float(u["ms"]) / 1000.0
+	elif ctrl.skill and kit.has("charge") and skill_cd <= 0.0:
+		_start_charge()
 	elif ctrl.jump and kit.has("jump"):
 		air_vel = Vector2(vel.x, vel.y * 0.6)
 		vz = float(kit["jump"])
@@ -203,6 +222,7 @@ func _step_air(dt: float) -> void:
 	elif ctrl != null and ctrl.attack and kit.has("air") and st_t > 0.08:
 		attack = kit["air"]
 		hit_done.clear()
+		hit_win = -1
 		st = "air_attack"
 		st_t = 0.0
 	if z <= 0.0:
@@ -220,6 +240,7 @@ func _start_attack(a: Dictionary, index: int) -> void:
 	combo_i = index
 	buffered = false
 	hit_done.clear()
+	hit_win = -1
 	moving = false
 	running = false
 	if ctrl != null:
@@ -248,28 +269,82 @@ func _step_attack(dt: float) -> void:
 		_enter("free")
 
 
+## 차지 샷: 활을 당기고(charge_draw) 3단계를 모은 뒤(charge_loop 반복, 단계마다 빨라짐) 저절로 쏜다.
+## 모으는 중에 맞으면 끊긴다(피격 상태로 바뀐다).
+func _start_charge() -> void:
+	attack = {}
+	moving = false
+	running = false
+	charge_loop = 0.0
+	if ctrl != null:
+		var d := int(signf(ctrl.move.x))
+		if d == 0:
+			d = ctrl.aim_x
+		if d != 0:
+			facing = d
+	_enter("charge")
+
+
+func _step_charge(dt: float) -> void:
+	var c: Dictionary = kit["charge"]
+	if ctrl != null and ctrl.move.x != 0.0:
+		facing = int(signf(ctrl.move.x))   # 모으는 동안 방향만 돌릴 수 있다
+	var t := st_t - float(c["draw_ms"]) / 1000.0
+	if t < 0.0:
+		return
+	var stage_len := float(c["stage_ms"]) / 1000.0
+	var fps: Array = c["loop_fps"]
+	if t >= stage_len * fps.size():
+		skill_cd = float(c.get("cooldown", 0.0))
+		_start_attack(c["release"], 0)
+		beam_t = 0.3
+		return
+	charge_stage = mini(int(t / stage_len) + 1, fps.size())
+	var frames := HeroAtlas.clip(art, "charge_loop").size() if art != "" else 10
+	charge_loop += dt * float(fps[charge_stage - 1]) / float(maxi(frames, 1))
+
+
+## 지금 살아 있는 판정 (없으면 빈 사전). hits 구간 값은 공격의 기본값을 덮는다
+func _active_hit() -> Dictionary:
+	var ms := st_t * 1000.0
+	if attack.has("hits"):
+		var hits: Array = attack["hits"]
+		for i in hits.size():
+			var h: Dictionary = hits[i]
+			var at: Array = h["at"]
+			if ms >= float(at[0]) and ms <= float(at[1]):
+				if i != hit_win:
+					hit_win = i
+					hit_done.clear()
+				return h.merged(attack)
+		return {}
+	var win: Array = attack.get("hit", [])
+	if win.is_empty() or ms < float(win[0]) or ms > float(win[1]):
+		return {}
+	return attack
+
+
 func _hit_check() -> void:
 	if attack.is_empty() or arena == null:
 		return
-	var ms := st_t * 1000.0
-	var win: Array = attack["hit"]
-	if ms < float(win[0]) or ms > float(win[1]):
+	var a := _active_hit()
+	if a.is_empty():
 		return
-	var reach: Array = attack["reach"]
+	var reach: Array = a["reach"]
 	for t: Fighter in arena.foes_of(self):
 		if hit_done.has(t) or t.dead:
 			continue
 		var dx := (t.position.x - position.x) * float(facing)
 		if dx < float(reach[0]) - t.radius or dx > float(reach[1]) + t.radius:
 			continue
-		if absf(t.position.y - position.y) > float(attack["depth"]):
+		if absf(t.position.y - position.y) > float(a["depth"]):
 			continue
 		# 높이 겹침: 공격자 몸 구간과 대상 몸 구간
 		if t.z > z + height or t.z + t.height < z:
 			continue
 		hit_done.append(t)
-		var info := {"dmg": attack["dmg"], "kb": attack.get("kb", 100.0), "stun": attack.get("stun", 0.3),
-			"knockdown": attack.get("knockdown", false), "dir": float(facing)}
+		var info := {"dmg": a["dmg"], "kb": a.get("kb", 100.0), "stun": a.get("stun", 0.3),
+			"knockdown": a.get("knockdown", false), "dir": float(facing)}
 		if t.take_hit(info, self):
 			arena.on_hit(self, t, info)
 
@@ -350,6 +425,22 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.28))
 	draw_circle(Vector2.ZERO, radius * 1.4 * sh, Color(0, 0, 0, 0.42))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	if st == "charge" and charge_stage > 0:
+		# 모은 단계: 머리 위 마름모 3개
+		var n: int = kit["charge"]["loop_fps"].size()
+		for i in n:
+			var c := Vector2((float(i) - float(n - 1) * 0.5) * 16.0, -z - height - 18.0)
+			var pts := PackedVector2Array([c + Vector2(0, -6), c + Vector2(5, 0), c + Vector2(0, 6), c + Vector2(-5, 0)])
+			draw_colored_polygon(pts, Color(0.75, 1.0, 0.35) if i < charge_stage else Color(0, 0, 0, 0.5))
+	if beam_t > 0.0:
+		# 차지 샷 화살 줄기 (시트의 발사 장에는 화살이 그려져 있지 않다)
+		var reach: Array = kit["charge"]["release"]["reach"]
+		var a := beam_t / 0.3
+		var y := -z - height * 0.62
+		var from := Vector2(float(facing) * 40.0, y)
+		var to := Vector2(float(facing) * float(reach[1]), y)
+		draw_line(from, to, Color(0.6, 1.0, 0.3, 0.35 * a), 14.0 * a)
+		draw_line(from, to, Color(0.95, 1.0, 0.8, 0.9 * a), 3.0)
 	if team == 1 and not dead and last_hit_age < 2.5 and not kit.get("elite", false):
 		var w := 64.0
 		var top := Vector2(-w * 0.5, -z - height - 22.0)
@@ -369,10 +460,12 @@ func pose() -> Array:
 	match st:
 		"free":
 			if moving:
-				var period := float(kit.get("run_ms" if running else "walk_ms", 800)) / 1000.0
-				if running and kit.has("run_fps") and art != "":
-					period = float(HeroAtlas.clip(art, "run").size()) / float(kit["run_fps"])
-				return ["run" if running else "walk", fmod(anim_t, period) / period]
+				# walk_fps/run_fps가 있으면 클립을 초당 그 장 수로, 없으면 walk_ms/run_ms에 한 바퀴
+				var gait := "run" if running else "walk"
+				var period := float(kit.get(gait + "_ms", 800)) / 1000.0
+				if kit.has(gait + "_fps") and art != "":
+					period = float(HeroAtlas.clip(art, gait).size()) / float(kit[gait + "_fps"])
+				return [gait, fmod(anim_t, period) / period]
 			var idle := float(kit.get("idle_ms", 1333)) / 1000.0
 			return ["idle", fmod(anim_t, idle) / idle]
 		"dash":
@@ -382,6 +475,11 @@ func pose() -> Array:
 			return ["jump", clampf((v - vz) / (2.0 * v), 0.0, 0.999)]
 		"attack", "air_attack":
 			return [str(attack.get("clip", "")), st_t * 1000.0 / float(attack.get("ms", 500))]
+		"charge":
+			var draw_s := float(kit["charge"]["draw_ms"]) / 1000.0
+			if st_t < draw_s:
+				return ["charge_draw", st_t / draw_s]
+			return ["charge_loop", fmod(charge_loop, 1.0)]
 		"hurt":
 			return ["hurt", st_t / maxf(hurt_len, 0.05)]
 		"launched", "down", "dead":

@@ -1,8 +1,8 @@
 class_name LocalController
 extends FighterController
 ## 키보드와 게임패드 하나로 조종한다. 2인 협동에서는 플레이어마다 하나씩 만든다.
-## 키보드: 이동 WASD/방향키, 공격 J, 점프 K/Space, 대시 Shift. 같은 방향 두 번 = 달리기.
-## 패드: 왼쪽 스틱/십자키, 공격 X, 점프 A, 대시 B/RT.
+## 키보드: 이동 WASD/방향키, 공격 J, 점프 K/Space, 대시 Shift, 기술 U, 필살기 I. 같은 방향 두 번 = 달리기.
+## 패드: 왼쪽 스틱/십자키, 공격 X, 점프 A, 대시 B/RT, 기술 Y, 필살기 RB.
 
 const DOUBLE_TAP := 0.28
 const STICK_DEAD := 0.35
@@ -51,6 +51,8 @@ func update(_f: Fighter, dt: float) -> void:
 	jump = _edge("jump", (use_keyboard and (_key(KEY_K) or _key(KEY_SPACE))) or _btn(JOY_BUTTON_A))
 	dash = _edge("dash", (use_keyboard and _key(KEY_SHIFT)) or _btn(JOY_BUTTON_B)
 		or (pad >= 0 and Input.get_joy_axis(pad, JOY_AXIS_TRIGGER_RIGHT) > 0.5))
+	skill = _edge("skill", (use_keyboard and _key(KEY_U)) or _btn(JOY_BUTTON_Y))
+	ult = _edge("ult", (use_keyboard and _key(KEY_I)) or _btn(JOY_BUTTON_RIGHT_SHOULDER))
 
 
 func _key(k: Key) -> bool:
