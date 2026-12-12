@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>플레이어 HUD · 윤곽선 비교</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 "Malgun Gothic",sans-serif;color:#f3ecde;background:#101015;--w:180px;margin:0}
+main{width:max-content;margin:24px auto;padding:0 18px}header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px}
+h1{font-size:21px;margin:0}p{font-size:13px;color:#c2bbc0}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #514b45;background:none;border-radius:5px;padding:4px 12px}button[aria-pressed=true]{color:#151417;background:#efd3a3}
+section{display:grid;grid-template-columns:150px repeat(2,calc(var(--w) * 1.06));align-items:center;gap:14px;padding:13px 0;border-top:1px solid #323037}
+span{text-align:center;color:#cfc7bc}b{color:#eaca95;margin-right:9px;font:16px Georgia}a{color:inherit;text-decoration:none}a:hover{outline:1px solid #eaca95}
+.view{position:relative;overflow:hidden;height:calc(var(--w) * var(--h))}img{position:absolute;left:50%;transform:translateX(-50%);width:calc(var(--w) * var(--factor));top:0}
+.elf img{top:calc(var(--w) * var(--offset))}
+</style>
+<main>
+<header><h1>플레이어 HUD</h1><div><button type="button" aria-pressed="true" onclick="resizeHud(this,180)">180px</button> <button type="button" aria-pressed="false" onclick="resizeHud(this,270)">270px</button> <button type="button" aria-pressed="false" onclick="resizeHud(this,360)">360px</button></div></header>
+<p>HUD 한 개의 대략적인 가로 폭을 선택하세요. 각 이미지를 누르면 원본 PNG가 열립니다.</p>
+<section><span></span><span>바렐</span><span>비에사</span></section>
+<section style="--factor:1.810958904109589;--offset:-0.3424657534246575;--h:0.3424657534246575"><a href="01-iron.png"><b>01</b>흑철형</a><a class="view knight" href="01-iron.png"><img src="01-iron.png" alt="흑철형 바렐"></a><a class="view elf" href="01-iron.png"><img src="01-iron.png" alt="흑철형 비에사"></a></section>
+<section style="--factor:1.9104046242774566;--offset:-0.36608863198458574;--h:0.36608863198458574"><a href="02-stone.png"><b>02</b>석상형</a><a class="view knight" href="02-stone.png"><img src="02-stone.png" alt="석상형 바렐"></a><a class="view elf" href="02-stone.png"><img src="02-stone.png" alt="석상형 비에사"></a></section>
+<section style="--factor:1.9122468659594984;--offset:-0.3789778206364513;--h:0.3789778206364513"><a href="03-basic.png"><b>03</b>기본 테두리형</a><a class="view knight" href="03-basic.png"><img src="03-basic.png" alt="기본 테두리형 바렐"></a><a class="view elf" href="03-basic.png"><img src="03-basic.png" alt="기본 테두리형 비에사"></a></section>
+<section style="--factor:2.0010090817356208;--offset:-0.3905146316851665;--h:0.3905146316851665"><a href="04-pixel.png"><b>04</b>픽셀 테두리형</a><a class="view knight" href="04-pixel.png"><img src="04-pixel.png" alt="픽셀 테두리형 바렐"></a><a class="view elf" href="04-pixel.png"><img src="04-pixel.png" alt="픽셀 테두리형 비에사"></a></section>
+<section style="--factor:1.979;--offset:-0.388;--h:0.388"><a href="04-gothic.png"><b>04B</b>고딕 일러스트</a><a class="view knight" href="04-gothic.png"><img src="04-gothic.png" alt="고딕 일러스트 바렐"></a><a class="view elf" href="04-gothic.png"><img src="04-gothic.png" alt="고딕 일러스트 비에사"></a></section>
+<p>목숨 3개 · 레벨 24 · 스킬 3칸</p>
+</main>
+<script>
+function resizeHud(button,width){
+ document.body.style.setProperty('--w', width+'px')
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+}
+</script>
+</html>

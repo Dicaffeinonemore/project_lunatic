@@ -1,0 +1,6 @@
+# 04C 석상 윤곽선 제거
+
+내장 이미지 생성 도구에서 `04-gothic.png`를 편집했습니다.
+
+Precise local retouch of the attached two-row game HUD mockup, one change ONLY. Erase the thin pale yellow cream exterior outline that traces the silhouette of each of the two stone portrait cutouts. Replace just that thin tracing line with the exact surrounding near-black background. Remove it completely around the top knight's curved helmet crest, all along the back of the head and shoulder armor and below the bust on both sides of the 24. Likewise remove it above and around the bottom elf's hair and underneath her shoulders on both sides of the 24. Both stone busts should have clean natural cutout edges directly against the dark backdrop with NO rim, NO stroke, NO outline, NO glow. Keep natural shading, hair and sculpted armor details intact. 
+Absolutely preserve the pale cream outlines on BOTH horizontal red and blue gauges and around ALL SIX small square skill icons. The horizontal gauge lines terminate behind the portrait, touching it. Keep the portraits themselves, brushwork, colors, style, numbers (gothic 3 and 24 for both rows), font, icons, gauge segments, fill lengths, proportions, layout, scale, positions, margins and charcoal background exactly as supplied. Keep the identical full wide 1983x793 aspect ratio and composition. No other edits.
