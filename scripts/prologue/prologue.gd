@@ -162,6 +162,7 @@ func enter_zone(i: int) -> void:
 		h._enter("free")
 		h.set_lighting(zone.get("lighting", {}).get(h.art, {}))
 	cam_x = _view_w() * 0.5
+	Audio.music("stage_1")
 	banner_t = 3.0
 	go_t = 0.0
 	# 들어오자마자 카드가 있으면 페이드에 가려진 동안 전체 화면으로 맞춰 두고, 카드를 넘기면 확대한다
@@ -287,6 +288,7 @@ func _check_waves() -> void:
 			wave_live = false
 			lock = Vector2.ZERO
 			go_t = 3.0
+			Audio.music("stage_1")
 			queue_cards(waves[wave_i - 1].get("after", []))
 		return
 	if wave_i >= waves.size():
@@ -311,6 +313,8 @@ func _start_wave(w: Dictionary) -> void:
 		var e := _spawn(str(s[0]), BrawlerAI.new(), Vector2(x, y))
 		e.facing = -int(side)
 		wave_enemies.append(e)
+		if e.kit.get("elite", false):
+			Audio.music("boss_1")   # 도살자의 북
 		n += 1
 
 
@@ -324,6 +328,7 @@ func _check_exit() -> void:
 	if zone_i + 1 < zones.size():
 		_fade_to(zone_i + 1)
 	else:
+		Audio.music("victory")
 		var exit_cards: Array = plan.get("exit", []).duplicate()
 		exit_cards.append({"action": "end"})
 		queue_cards(exit_cards)
@@ -541,8 +546,7 @@ func _draw_sparks() -> void:
 
 # ------------------------------------------------------------ 입력 도우미 ----
 func _pressed_any() -> bool:
-	var down := Input.is_action_pressed("ui_accept") or Input.is_physical_key_pressed(KEY_J) \
-		or Input.is_physical_key_pressed(KEY_K)
+	var down := Input.is_action_pressed("ui_accept") or Controls.key_down("attack") or Controls.key_down("jump")
 	for pad in Input.get_connected_joypads():
 		down = down or Input.is_joy_button_pressed(pad, JOY_BUTTON_A) or Input.is_joy_button_pressed(pad, JOY_BUTTON_X)
 	return _edge("card", down)

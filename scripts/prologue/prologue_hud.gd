@@ -59,7 +59,7 @@ func _draw() -> void:
 		draw_string(f, gp, "GO ▶", HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color(1.0, 0.85, 0.4))
 
 	# 안내 줄 (튜토리얼 자리)
-	var hint := str(stage.plan.get("hint", ""))
+	var hint := str(stage.plan.get("hint", "")).format(Controls.hint_keys())
 	if hint != "" and stage.mode == "play":
 		draw_string_outline(f, Vector2(0, vs.y - 18), hint, HORIZONTAL_ALIGNMENT_CENTER, vs.x, 15, 4, Color(0, 0, 0, 0.8))
 		draw_string(f, Vector2(0, vs.y - 18), hint, HORIZONTAL_ALIGNMENT_CENTER, vs.x, 15, Color(0.92, 0.85, 0.75, 0.85))
@@ -75,7 +75,7 @@ func _draw() -> void:
 		draw_string(f, box.position + Vector2(22, 34), str(stage.card.get("title", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.95, 0.45, 0.35))
 		draw_string(f, box.position + Vector2(22, 70), str(stage.card.get("text", "")), HORIZONTAL_ALIGNMENT_LEFT, box.size.x - 44, 20, Color(0.95, 0.9, 0.82))
 		if fmod(t, 0.8) < 0.55:
-			draw_string(f, box.position + Vector2(0, box.size.y - 12), "J / Enter ▶   ", HORIZONTAL_ALIGNMENT_RIGHT, box.size.x, 14, Color(0.8, 0.7, 0.6))
+			draw_string(f, box.position + Vector2(0, box.size.y - 12), "%s / Enter ▶   " % Controls.action_key_name("attack"), HORIZONTAL_ALIGNMENT_RIGHT, box.size.x, 14, Color(0.8, 0.7, 0.6))
 
 	# 일시정지
 	if stage.mode == "pause":

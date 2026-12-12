@@ -19,15 +19,33 @@
 - 적은 임시 그림(도적 2종, 사냥개, 6구역 정예 도살자).
 - 카메라: 전투 중 1.35배 확대, 컷신 자리 카드가 뜨면 0.7초에 걸쳐 전체 화면으로 물러났다가 카드를 넘기면 다시 확대한다.
 
-| 동작 | 키보드 (1P) | 패드 |
-|---|---|---|
-| 이동 | WASD / 방향키 | 왼쪽 스틱 / 십자키 |
-| 공격 · 콤보 | J | X |
-| 점프 (공중에서 J = 공중 공격) | K / Space | A |
-| 대시 | Shift | B / RT |
-| 기술 (비에사: 차지 샷) | U | Y |
-| 필살기 (비에사: 흑월난사, 재사용 12초) | I | RB |
-| 일시정지 | Esc | Start |
+### 조작 체계 (구 게임에서 옮김)
+
+키 배치는 `scripts/autoload/controls.gd`(autoload `Controls`)가 정한다. 구 게임과 같은 14개 동작에 프리셋 두 가지와 사용자 설정이 있고, 타이틀의 **설정**에서 바꾸면 `user://settings.cfg`에 저장된다. 기본은 1번 "PC 액션 (WASD)"이다.
+
+| 동작 | 1 · PC 액션 (WASD, 기본) | 2 · 오락실 아케이드 | 패드 (고정) |
+|---|---|---|---|
+| 이동 | W A S D (보조: 방향키) | 방향키 | 왼쪽 스틱 / 십자키 |
+| 공격 · 콤보 (공중에서 = 공중 공격) | J (보조: Z) | Z | X |
+| 점프 | K (보조: Ctrl) | X | A |
+| 대시 | Shift | Shift | B / RT |
+| 필살기 (비에사: 흑월난사, 재사용 12초) | Space (보조: X) | C | RB |
+| 뇌격 (아직 없음) | L (보조: V) | A | LB |
+| 기술 1 (비에사: 차지 샷) | U | S | Y |
+| 기술 2~5 (아직 없음) | I · O · P · H | D · Q · W · E | — |
+| 일시정지 · 소리 켜기/끄기 | Esc · M | Esc · M | Start |
+
+- 같은 방향을 빠르게 두 번 누르면 달린다.
+- **입력 버퍼:** 누른 입력은 0.22초 동안 남는다(구 게임과 같다). 동작이 끝나기 조금 전에 누른 공격·점프도 끝나는 대로 나가고, 히트스톱 중에 눌렀다 뗀 키도 놓치지 않는다.
+- **설정 화면** (`scripts/scenes/settings.gd`): 음악·효과음 크기와 음소거, 키 배치 프리셋, 키보드 그림, 사용자 설정(동작을 고르고 새 키를 누르거나 키보드 그림의 키를 클릭, 겹치면 서로 바꿈).
+- **조작 안내** (`scripts/scenes/tutorial.gd`): 바렐 6단계·비에사 8단계. 연습장에서 시연이 되풀이되고, 게임 키를 누르면 바로 직접 해볼 수 있다(해낸 단계에 ✓). 키보드 그림이 단계 키와 누른 키를 밝힌다.
+- 프롤로그 화면의 안내 줄과 카드의 키 이름은 지금 배치를 따른다.
+
+### 소리·글꼴
+
+- `scripts/autoload/audio.gd`(autoload `Audio`): 구 게임의 효과음(합성음 43종 × 3변형, 샘플 MP3 11개)과 BGM 13곡. 같은 이름의 샘플이 있으면 합성음 대신 샘플을 재생한다(구 게임 규칙). 영웅·적별 소리는 `fighter_kit.gd`의 `sfx` 표.
+- 지금 배정(임시): 타이틀 `stage_2` 안개 속 진혼곡, 프롤로그 `stage_1` 잿빛 군단의 행군, 정예 도살자 `boss_1` 도살자의 북, 끝 카드 `victory`.
+- 기본 글꼴은 게임에 담은 Noto Sans KR(OFL). 출처와 라이선스는 `docs/asset-sources.md`.
 
 ## 프로토타입 조작법
 
@@ -73,13 +91,15 @@
 ```
 scenes/main.tscn            메인 씬 (화면 전환 루트)
 scripts/autoload/db.gd      모든 정적 데이터: 직업·전직·스킬·아이템·적·보스·스테이지·테마  ← 밸런스 조정은 여기서
-scripts/autoload/game_state.gd  진행 상태, 저장/불러오기(user://), 입력 설정, 화면 전환
+scripts/autoload/game_state.gd  진행 상태, 저장/불러오기(user://), 입력 설정(프로토타입), 화면 전환, 기본 글꼴
+scripts/autoload/controls.gd    조작 체계: 14동작, 키 배치 프리셋, 사용자 설정 키 저장, 패드 배치
+scripts/autoload/audio.gd       효과음·BGM 재생, 소리 크기 저장 (assets/audio/audio.json)
 scripts/combat/             Actor(2.5D 물리·피격) / Player / Enemy / Boss / Projectile / Fx / Zone / Pickup / Chest
 scripts/world/              Backdrop(패럴랙스 배경) / FogLayer / Npc
-scripts/ui/                 Hud(간소화 HUD) / MenuPanel(상점·전직·여관·일시정지·결과) / ItemIcon
-scripts/scenes/             title / class_select / town / world_map / stage
+scripts/ui/                 Hud(간소화 HUD) / MenuPanel(상점·전직·여관·일시정지·결과) / ItemIcon / KeyboardView / TutorialArena
+scripts/scenes/             title / settings / tutorial / class_select / town / world_map / stage
 scripts/core/               Fig(절차적 캐릭터·아이콘 드로잉) / UIKit(UI 스타일)
-scripts/fight/              새 전투 코어: Fighter / FighterKit / FighterController / LocalController / BrawlerAI / HeroAtlas
+scripts/fight/              새 전투 코어: Fighter / FighterKit / FighterController / LocalController / DemoController / BrawlerAI / HeroAtlas
 scripts/prologue/           프롤로그 화면, HUD, 진행표
 tools/                      에셋 빌드 도구 (build_hero_atlas.py, build_prologue_maps.py), legacy/ 구 도구
 tests/                      헤드리스 자동 테스트
@@ -98,6 +118,8 @@ godot --path . -- --shots <출력 폴더>
 godot --headless --path . --fixed-fps 60 -- --prologue
 # 프롤로그 구역별 스크린샷 (창 모드, 영상 배경)
 godot --path . -- --prologue-shots <출력 폴더>
+# 조작 체계(배치·키 바꾸기·저장·입력 버퍼), 소리 카탈로그, 글꼴, 설정·조작 안내 화면
+godot --headless --path . --fixed-fps 60 -- --controls
 ```
 
 ## 다음 단계 제안

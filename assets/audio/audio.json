@@ -1,0 +1,177 @@
+{
+ "note": "구 프로젝트 legacy-final godot/port_assets/catalogs/audio.json에서 옮김 (2026-12-12). docs/asset-sources.md 참고",
+ "synth_gain": 2.0,
+ "music": [
+  {
+   "id": "stage_1",
+   "name": "잿빛 군단의 행군",
+   "bpm": 78,
+   "loop": "res://assets/audio/music/stage_1_loop.ogg"
+  },
+  {
+   "id": "stage_2",
+   "name": "안개 속 진혼곡",
+   "bpm": 66,
+   "loop": "res://assets/audio/music/stage_2_loop.ogg"
+  },
+  {
+   "id": "stage_3",
+   "name": "불타는 왕좌",
+   "bpm": 84,
+   "loop": "res://assets/audio/music/stage_3_loop.ogg"
+  },
+  {
+   "id": "stage_4",
+   "name": "얼어붙은 묘지의 기도",
+   "bpm": 64,
+   "loop": "res://assets/audio/music/stage_4_loop.ogg"
+  },
+  {
+   "id": "stage_5",
+   "name": "검은 달의 강림",
+   "bpm": 86,
+   "loop": "res://assets/audio/music/stage_5_loop.ogg"
+  },
+  {
+   "id": "boss_1",
+   "name": "도살자의 북",
+   "bpm": 104,
+   "loop": "res://assets/audio/music/boss_1_loop.ogg"
+  },
+  {
+   "id": "boss_2",
+   "name": "까마귀의 미사",
+   "bpm": 96,
+   "loop": "res://assets/audio/music/boss_2_loop.ogg"
+  },
+  {
+   "id": "boss_3",
+   "name": "황금왕의 심판",
+   "bpm": 112,
+   "loop": "res://assets/audio/music/boss_3_loop.ogg"
+  },
+  {
+   "id": "boss_4",
+   "name": "영구동토의 왕",
+   "bpm": 98,
+   "loop": "res://assets/audio/music/boss_4_loop.ogg"
+  },
+  {
+   "id": "boss_5",
+   "name": "종언의 월식",
+   "bpm": 118,
+   "loop": "res://assets/audio/music/boss_5_loop.ogg"
+  },
+  {
+   "id": "victory",
+   "name": "승리의 개선가",
+   "bpm": 96,
+   "loop": "res://assets/audio/music/victory_loop.ogg",
+   "intro": "res://assets/audio/music/victory_intro.wav"
+  },
+  {
+   "id": "ending",
+   "name": "새벽을 여는 기사",
+   "bpm": 80,
+   "loop": "res://assets/audio/music/ending_loop.ogg",
+   "intro": "res://assets/audio/music/ending_intro.wav"
+  },
+  {
+   "id": "boss_theme",
+   "name": "보스전 기본 곡 (구 assets/bgm/boss.mp3)",
+   "loop": "res://assets/audio/music/boss_theme.mp3",
+   "gain": 2.0
+  }
+ ],
+ "samples": {
+  "mobdie": {
+   "file": "res://assets/audio/samples/death/mobdie.mp3",
+   "offset": 0.2785
+  },
+  "swordHit": {
+   "file": "res://assets/audio/samples/barel/swordHit.mp3",
+   "offset": 0.1312
+  },
+  "barelWave": {
+   "file": "res://assets/audio/samples/barel/barelWave.mp3",
+   "offset": 0.1663
+  },
+  "barelFinalHit": {
+   "file": "res://assets/audio/samples/barel/barelFinalHit.mp3",
+   "offset": 0.0457
+  },
+  "hurt": {
+   "file": "res://assets/audio/samples/barel/hurt.mp3",
+   "offset": 0.0622
+  },
+  "barelSlam": {
+   "file": "res://assets/audio/samples/barel/barelSlam.mp3",
+   "offset": 0.506
+  },
+  "barelCombo": {
+   "file": "res://assets/audio/samples/barel/barelCombo.mp3",
+   "offset": 0.0259
+  },
+  "viesaSnipe": {
+   "file": "res://assets/audio/samples/viesa/viesaSnipe.mp3",
+   "offset": 0.0211
+  },
+  "viesaUltimate": {
+   "file": "res://assets/audio/samples/viesa/viesaUltimate.mp3",
+   "offset": 0.0116
+  },
+  "viesaArrow": {
+   "file": "res://assets/audio/samples/viesa/viesaArrow.mp3",
+   "offset": 0.1098
+  },
+  "viesaVolley": {
+   "file": "res://assets/audio/samples/viesa/viesaVolley.mp3",
+   "offset": 0.0
+  }
+ },
+ "synth": {
+  "barrel": 3,
+  "bcharge": 3,
+  "bolt": 3,
+  "bossdie": 3,
+  "bswing": 3,
+  "bwave": 3,
+  "bwind": 3,
+  "click": 3,
+  "dash": 3,
+  "defeat": 3,
+  "g2block": 3,
+  "g2chop": 3,
+  "g2creak": 3,
+  "g2crowd": 3,
+  "g2roar": 3,
+  "g2thud": 3,
+  "groggy": 3,
+  "hit": 3,
+  "hurt": 3,
+  "hurtH": 3,
+  "jump": 3,
+  "land": 3,
+  "mcharge": 3,
+  "mobdie": 3,
+  "moon": 3,
+  "orb": 3,
+  "pdie": 3,
+  "phase2": 3,
+  "pickup": 3,
+  "pillar": 3,
+  "pwave": 3,
+  "raven": 3,
+  "slam": 3,
+  "spcharge": 3,
+  "spdash": 3,
+  "spready": 3,
+  "spslash": 3,
+  "swing": 3,
+  "swordHit": 3,
+  "swordSwing": 3,
+  "tele": 3,
+  "tele2": 3,
+  "victory": 3
+ }
+}

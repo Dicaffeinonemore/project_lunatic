@@ -14,6 +14,8 @@ signal died(f: Fighter)
 const GRAVITY := 2600.0
 const LAUNCH_GRAVITY := 1900.0
 const SHADER := preload("res://scripts/fight/hero_lighting.gdshader")
+## kit["sfx"]로 소리를 고르는 사건. 표에 없으면 소리를 내지 않는다
+const SFX_EVENTS := ["swing", "hit", "hurt", "hurtH", "die", "jump", "dash"]
 
 var kit_id := ""
 var kit: Dictionary = {}
@@ -172,23 +174,30 @@ func _step_free(dt: float) -> void:
 	if ctrl == null:
 		return
 	if ctrl.attack:
+		ctrl.use("attack")
 		# 영웅은 콤보 1타부터, 적은 가진 공격 중 하나
 		var list := _combo_list()
 		_start_attack(list[0] if kit.has("combo") else list.pick_random(), 0)
 	elif ctrl.ult and kit.has("ult") and ult_cd <= 0.0:
+		ctrl.use("ult")
 		var u: Dictionary = kit["ult"]
 		ult_cd = float(u.get("cooldown", 10.0))
 		_start_attack(u, 0)
 		if u.get("invuln", false):
 			invuln = float(u["ms"]) / 1000.0
 	elif ctrl.skill and kit.has("charge") and skill_cd <= 0.0:
+		ctrl.use("skill")
 		_start_charge()
 	elif ctrl.jump and kit.has("jump"):
+		ctrl.use("jump")
+		_sfx("jump")
 		air_vel = Vector2(vel.x, vel.y * 0.6)
 		vz = float(kit["jump"])
 		z = 1.0
 		_enter("jump")
 	elif ctrl.dash and kit.has("dash"):
+		ctrl.use("dash")
+		_sfx("dash")
 		dash_dir = dir if dir != 0 else facing
 		facing = dash_dir
 		invuln = float(kit["dash"].get("invuln_ms", 0)) / 1000.0
@@ -220,7 +229,9 @@ func _step_air(dt: float) -> void:
 		if st_t * 1000.0 >= float(attack["ms"]):
 			st = "jump"
 	elif ctrl != null and ctrl.attack and kit.has("air") and st_t > 0.08:
+		ctrl.use("attack")
 		attack = kit["air"]
+		_sfx(str(attack.get("sfx", "swing")), int(attack.get("sfx_v", 0)))
 		hit_done.clear()
 		hit_win = -1
 		st = "air_attack"
@@ -243,6 +254,7 @@ func _start_attack(a: Dictionary, index: int) -> void:
 	hit_win = -1
 	moving = false
 	running = false
+	_sfx(str(a.get("sfx", "swing")), int(a.get("sfx_v", mini(index, 2))))
 	if ctrl != null:
 		var d := int(signf(ctrl.move.x))
 		if d == 0:
@@ -260,6 +272,7 @@ func _step_attack(dt: float) -> void:
 		position.x += float(facing) * float(lunge[0]) * dt
 	_hit_check()
 	if ctrl != null and ctrl.attack and ms > 60.0:
+		ctrl.use("attack")
 		buffered = true
 	var combo: Array = kit.get("combo", [])
 	if buffered and attack.has("chain") and ms >= float(attack["chain"]) and combo_i + 1 < combo.size():
@@ -346,6 +359,7 @@ func _hit_check() -> void:
 		var info := {"dmg": a["dmg"], "kb": a.get("kb", 100.0), "stun": a.get("stun", 0.3),
 			"knockdown": a.get("knockdown", false), "dir": float(facing)}
 		if t.take_hit(info, self):
+			_sfx(str(a.get("hit_sfx", "hit")), 2 if info["knockdown"] else 0)
 			arena.on_hit(self, t, info)
 
 
@@ -361,8 +375,10 @@ func take_hit(info: Dictionary, _src: Fighter) -> bool:
 	facing = -int(dir)
 	if hp <= 0.0:
 		hp = 0.0
+		_sfx("die")
 		_die(dir)
 		return true
+	_sfx("hurtH" if info.get("knockdown", false) else "hurt")
 	var airborne := st == "launched" or z > 0.0
 	if not airborne and kit.has("poise"):
 		poise -= dmg
@@ -417,6 +433,16 @@ func revive(ratio: float = 1.0) -> void:
 	invuln = 2.0
 	modulate.a = 1.0
 	_enter("free")
+
+
+## 효과음. SFX_EVENTS의 사건은 kit["sfx"]에서 소리 이름을 찾고(없으면 소리 없음),
+## 그 밖의 이름은 소리 이름 그대로 재생한다 (공격 사전의 "sfx": "viesaSnipe" 등).
+func _sfx(event: String, variant: int = 0) -> void:
+	var name := event
+	if event in SFX_EVENTS:
+		name = str(kit.get("sfx", {}).get(event, ""))
+	if name != "" and is_inside_tree():
+		Audio.sfx(name, variant)
 
 
 # ------------------------------------------------------------ 그리기 ----

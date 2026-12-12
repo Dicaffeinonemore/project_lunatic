@@ -5,7 +5,7 @@ extends RefCounted
 ## 구역 하나:
 ##   enter  구역에 들어오면 차례로 보여 줄 컷신 자리 카드 [{title, text, action?}]
 ##          action "join_viesa" = 카드를 넘기면 비에사가 합류한다
-##   hint   화면 아래 안내 줄 (튜토리얼 자리)
+##   hint   화면 아래 안내 줄 (튜토리얼 자리). {attack} 같은 자리에는 지금 키 배치의 키 이름이 들어간다 (Controls.hint_keys)
 ##   waves  [{at: 선두 영웅이 구역 폭의 이 비율을 지나면 시작, spawn: [[적 종류, "left"|"right"], ...], after?: 카드 목록}]
 ##          웨이브가 시작되면 화면이 잠기고, 적을 모두 쓰러뜨리면 풀린다.
 ##   exit   마지막 구역에서 오른쪽 끝에 닿으면 보여 줄 카드
@@ -19,13 +19,13 @@ const ZONES := [
 			{"title": "컷신 자리 · 오프닝", "text": "붉은 달이 뜬 밤, 숲 마을이 습격당한다."},
 			{"title": "컷신 자리 · 바렐 첫 등장", "text": "숲 입구에 바렐이 나타난다."},
 		],
-		"hint": "이동 WASD/방향키 · 공격 J · 점프 K · 대시 Shift · 같은 방향 두 번 = 달리기",
+		"hint": "이동 {move} · 공격 {attack} · 점프 {jump} · 대시 {dash} · 같은 방향 두 번 = 달리기 · 조작 안내는 타이틀에서",
 		"waves": [
 			{"at": 0.45, "spawn": [["bandit_sword", "right"], ["bandit_sword", "right"]]},
 		],
 	},
 	{   # 02 불길에 휩싸인 숲 마을 성문
-		"hint": "J 연타 = 3연타 콤보 · 점프 중 J = 공중 공격",
+		"hint": "{attack} 연타 = 3연타 콤보 · 점프 중 {attack} = 공중 공격",
 		"waves": [
 			{"at": 0.3, "spawn": [["bandit_sword", "right"], ["bandit_club", "right"], ["bandit_sword", "left"]]},
 			{"at": 0.7, "spawn": [["bandit_club", "right"], ["hound", "right"], ["bandit_sword", "left"]]},

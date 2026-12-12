@@ -37,13 +37,22 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	randomize()
 	_setup_input()
-	var sf := SystemFont.new()
-	sf.font_names = PackedStringArray(["Malgun Gothic", "맑은 고딕", "Noto Sans CJK KR", "Noto Sans KR",
-		"Apple SD Gothic Neo", "NanumGothic", "Sans-Serif"])
-	sf.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
-	font = sf
-	ThemeDB.fallback_font = sf
-	ui_theme = UIKit.make_theme(sf)
+	font = make_font()
+	ThemeDB.fallback_font = font
+	ui_theme = UIKit.make_theme(font)
+
+
+## 기본 글꼴: 게임에 담은 Noto Sans KR (OFL, assets/fonts/). 다른 PC에 한글 글꼴이 없어도 같은 모양이다.
+## 가변 글꼴이라 굵기를 정해 둔다. 기호·이모지는 Noto Sans Symbols 2, Noto Emoji로 채운다.
+static func make_font(weight: int = 400) -> Font:
+	var base: FontFile = load("res://assets/fonts/NotoSansKR.ttf")
+	base.antialiasing = TextServer.FONT_ANTIALIASING_GRAY
+	var fallbacks: Array[Font] = [load("res://assets/fonts/NotoSansSymbols2.ttf"), load("res://assets/fonts/NotoEmoji.ttf")]
+	base.fallbacks = fallbacks
+	var v := FontVariation.new()
+	v.base_font = base
+	v.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	return v
 
 
 # ------------------------------------------------------------ 입력 ----
@@ -108,6 +117,8 @@ func _do_goto(screen: String, params: Dictionary) -> void:
 		"world_map": "res://scripts/scenes/world_map.gd",
 		"stage": "res://scripts/scenes/stage.gd",
 		"prologue": "res://scripts/prologue/prologue.gd",
+		"settings": "res://scripts/scenes/settings.gd",
+		"tutorial": "res://scripts/scenes/tutorial.gd",
 	}
 	var n = load(paths[screen]).new()
 	n.params = params

@@ -91,3 +91,30 @@
 | `prologue/apply_prologue_polish.py`, `clean_prologue_enemies.py`, `prologue_dirt_detail.py` | 배경 마감 보정, 배경 속 적 지우기, 흙길 디테일 |
 
 주민 v2 스프라이트를 만든 스크립트는 구 저장소에서 찾지 못했다.
+
+## 소리 — `assets/audio/` (2026-12-12)
+
+구 프로젝트 `legacy-final`의 Godot판 `godot/port_assets/audio/`에서 옮겼다. 목록과 재생 규칙은 `assets/audio/audio.json`(구 `port_assets/catalogs/audio.json`에서 만듦)과 `scripts/autoload/audio.gd`에 있다.
+
+| 폴더 | 내용 | 출처 | 구 프로젝트 경로 |
+|---|---|---|---|
+| `music/*_loop.ogg`, `*_intro.wav` | BGM 12곡: 스테이지 1~5, 보스 1~5, 승리(인트로+루프), 엔딩(인트로+루프). 곡 이름은 `audio.json` | 구 게임 `score.js`가 실시간 합성하던 곡을 녹음한 것. 직접 만든 것이라 권리 문제 없음 | `port_assets/audio/music/` (같은 곡의 무압축 WAV `pcm/` 89MB는 옮기지 않음) |
+| `music/boss_theme.mp3` | 구 게임 "보스전 기본 곡" (5보스 공통) | **무료/구매 효과음·음악 사이트에서 받음. 사이트 미기록** | `port_assets/audio/original/boss.mp3` = 웹판 `assets/bgm/boss.mp3` |
+| `sfx/<이름>_<0~2>.wav` | 합성 효과음 43종 × 변형 3 | 구 게임 `audio.js`의 합성음을 녹음한 것 (× 0.5로 담겨 재생할 때 2배). 권리 문제 없음 | `port_assets/audio/sfx/` |
+| `samples/barel/*.mp3` | swordHit, barelCombo, barelFinalHit, barelSlam, barelWave, hurt | **무료/구매 효과음 사이트. 사이트 미기록** | `port_assets/audio/original/barel/` = 웹판 `assets/sfx/barel/` (sword-hit, special-combo, special-final-hit, p-h-impact, wave, hurt) |
+| `samples/viesa/*.mp3` | viesaArrow, viesaSnipe, viesaUltimate, viesaVolley | 같음 | `port_assets/audio/original/viesa/` = 웹판 `assets/sfx/viesa/` (화살 사운드, 장거리 저격, 궁극기). viesaVolley는 웹판 `연속 화살.mp3`(Godot판에는 없었음, 앞쪽 무음 길이 미측정) |
+| `samples/death/mobdie.mp3` | 적 쓰러짐 | 같음 | `port_assets/audio/original/death/` = 웹판 `assets/sfx/hit.mp3` |
+
+옮기지 않은 것: 고라스·아우렐리온 전용 샘플(`original/gorath/`, `original/aurelion/`). 구 보스를 쓰지 않으므로 뺐다.
+샘플 MP3와 `boss_theme.mp3`는 출시 전에 받은 사이트와 라이선스를 찾아 여기에 적어야 한다 (`docs/RELEASE_PLAN.md` 권리 확인).
+
+## 글꼴 — `assets/fonts/` (2026-12-12)
+
+모두 SIL Open Font License 1.1. 라이선스 전문을 같은 폴더에 두었다 (출시 빌드에 함께 넣는다).
+
+| 파일 | 라이선스 파일 | 쓰는 곳 | 구 프로젝트 경로 |
+|---|---|---|---|
+| `NotoSansKR.ttf` (가변 글꼴, 굵기 400/700으로 씀) | `OFL-NotoSansKR.txt` | 기본 UI 글꼴 (`GameState.make_font`) | `godot/phase13/fonts/` |
+| `NotoSansSymbols2.ttf`, `NotoEmoji.ttf` | `OFL-NotoSansSymbols2.txt`, `OFL-NotoEmoji.txt` | 기본 글꼴의 기호·이모지 대체 | `godot/phase13/fonts/` |
+| `NanumMyeongjo-ExtraBold.ttf` | `OFL-nanummyeongjo.txt` | 아직 안 씀 (구 캐릭터 선택·튜토리얼 제목체) | `godot/phase4/character_select/fonts/` |
+| `Cinzel.ttf` | `OFL-cinzel.txt` | 아직 안 씀 (구 영문 제목체) | `godot/phase4/character_select/fonts/` |

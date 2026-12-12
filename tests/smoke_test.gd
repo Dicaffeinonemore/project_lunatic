@@ -67,7 +67,7 @@ func _run() -> void:
 	GameState.goto("title")
 	await _wait(0.3)
 	print("SMOKE DONE")
-	get_tree().quit()
+	Audio.quit_game()
 
 
 func _play_stage() -> void:

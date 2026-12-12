@@ -19,6 +19,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 DB="*res://scripts/autoload/db.gd"
 GameState="*res://scripts/autoload/game_state.gd"
+Controls="*res://scripts/autoload/controls.gd"
+Audio="*res://scripts/autoload/audio.gd"
 
 [display]
 

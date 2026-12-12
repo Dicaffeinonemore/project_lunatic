@@ -28,7 +28,9 @@
 | AutoSprite (바렐·비에사 아틀라스 전부, 프롤로그 주민) | **미확인.** 공식 약관을 검색으로는 찾지 못했다 | autosprite.io의 약관에서 상업적 판매 허용 여부와 필요한 요금제를 확인한다. 애매하면 지원팀에 서면으로 묻고 답을 보관한다 |
 | Rika AI | 약관을 찾지 못함 | 지금 게임용 아틀라스에는 **쓰이지 않는다**(아래 참고). Rika 원본은 출시 빌드에 넣지 않는다 |
 | NPC·민병대·프롤로그 맵 그림 | 만든 도구 미기록 | 어떤 도구로 만들었는지 확인해 `docs/asset-sources.md`에 적는다 |
-| 효과음·BGM·폰트 | 아직 가져오지 않음 | 가져올 때 출처와 라이선스를 함께 기록한다 |
+| 효과음·BGM (합성) | 구 게임 audio.js·score.js가 직접 합성한 소리를 녹음한 것 (2026-12-12 옮김) | 없음 |
+| 효과음 샘플 MP3 11개, 보스전 기본 곡 `boss_theme.mp3` | **사이트 미기록.** 무료/구매 효과음 사이트에서 받았다(사용자 확인 2026-12-12) | 받은 사이트와 라이선스를 찾아 `docs/asset-sources.md`에 적는다. 확인 못 하면 출시 빌드에서 빼고 합성음으로 바꾼다 |
+| 폰트 (Noto Sans KR, 나눔명조 ExtraBold, Cinzel, Noto Emoji, Noto Sans Symbols 2) | SIL OFL 1.1, 라이선스 파일 동봉 (`assets/fonts/OFL-*.txt`) | 출시 빌드에 OFL 파일을 함께 넣는다 |
 | Steam AI 공개 | — | 출시 전 생성한 AI 콘텐츠(그림 등)는 Steam 페이지의 AI 생성 콘텐츠 공개 항목에 적어야 한다 |
 
 **Rika 관련 확인 결과 (2026-12-11):** `assets/characters/heroes/rika/`의 시트 6개(회전 베기, 견제 찌르기, 대시 찌르기, 흑월참 1~3)는 원본 파일이 바탕화면 `바렐 4차\varel autosprite`의 AutoSprite 시트와 바이트 단위로 같다. "rika"는 구 프로젝트의 처리 도구 이름일 뿐이다. `source_art/heroes/barel/rika-source/`의 나머지 시트(Rika AI 출력물이거나 출처 미확인)는 지금 게임용 아틀라스에 들어 있지 않다.

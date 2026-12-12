@@ -7,16 +7,19 @@ var t := 0.0
 
 func _ready() -> void:
 	theme = GameState.ui_theme
+	Audio.music("stage_2")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	v.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	v.offset_left = -150.0
 	v.offset_right = 150.0
-	v.offset_top = -310.0
+	v.offset_top = -380.0
 	v.offset_bottom = -120.0
 	add_child(v)
 	v.add_child(UIKit.button("프롤로그", _prologue, 300))
+	v.add_child(UIKit.button("조작 안내", func() -> void: GameState.goto("tutorial"), 300))
+	v.add_child(UIKit.button("설정", func() -> void: GameState.goto("settings"), 300))
 	v.add_child(UIKit.button("새로운 여정 (프로토타입)", _new_game, 300))
 	var cont := UIKit.button("이어하기", _continue, 300)
 	cont.disabled = not GameState.has_save()
@@ -30,6 +33,7 @@ func _ready() -> void:
 
 
 func _prologue() -> void:
+	Audio.sfx("click")
 	GameState.goto("prologue")
 
 
@@ -43,7 +47,7 @@ func _continue() -> void:
 
 
 func _quit() -> void:
-	get_tree().quit()
+	Audio.quit_game()
 
 
 func _process(delta: float) -> void:

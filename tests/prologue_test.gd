@@ -31,7 +31,7 @@ func _run() -> void:
 	else:
 		await _play_through()
 	print("PROLOGUE DONE fails=%d" % fails)
-	get_tree().quit(1 if fails > 0 else 0)
+	Audio.quit_game(1 if fails > 0 else 0)
 
 
 func _open(p: Dictionary) -> Node:
