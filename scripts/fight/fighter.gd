@@ -92,9 +92,10 @@ func set_lighting(cfg: Dictionary) -> void:
 	body_mat.set_shader_parameter("tint_strength", float(cfg.get("tintStrength", 0.0)))
 	body_mat.set_shader_parameter("rim_color", Vector3(rc[0], rc[1], rc[2]))
 	body_mat.set_shader_parameter("rim_strength", float(cfg.get("rimStrength", 0.0)))
-	# rimWidth는 월드 px 기준이라 아틀라스 밀도(월드 1px당 2px)를 곱한다
-	body_mat.set_shader_parameter("rim_width", float(cfg.get("rimWidth", 2.0)) / HeroAtlas.pixel_scale(art))
-	set_meta("light_dir", Vector2(ld[0], ld[1]))
+	# rimWidth는 구 게임 아틀라스 px 기준이다. 지금 아틀라스는 같은 몸이 4/3배 큰 px로 담겨 있어
+	# (서 있는 키 204 → 273px) 몸에 대한 테두리 두께를 맞추려고 4/3을 곱한다.
+	body_mat.set_shader_parameter("rim_width", float(cfg.get("rimWidth", 2.0)) * 4.0 / 3.0)
+	body_mat.set_shader_parameter("light_dir", Vector2(ld[0], ld[1]))
 
 
 # ------------------------------------------------------------ 갱신 ----
@@ -369,6 +370,8 @@ func pose() -> Array:
 		"free":
 			if moving:
 				var period := float(kit.get("run_ms" if running else "walk_ms", 800)) / 1000.0
+				if running and kit.has("run_fps") and art != "":
+					period = float(HeroAtlas.clip(art, "run").size()) / float(kit["run_fps"])
 				return ["run" if running else "walk", fmod(anim_t, period) / period]
 			var idle := float(kit.get("idle_ms", 1333)) / 1000.0
 			return ["idle", fmod(anim_t, idle) / idle]
@@ -401,8 +404,7 @@ func _draw_hero() -> void:
 		if fr.is_empty():
 			return
 	if body_mat != null:
-		var ld: Vector2 = get_meta("light_dir", Vector2(0.18, -0.98))
-		body_mat.set_shader_parameter("light_dir", Vector2(ld.x * float(facing), ld.y))
+		body_mat.set_shader_parameter("facing", float(facing))
 		body_mat.set_shader_parameter("flash", flash * 6.0)
 	var ps := HeroAtlas.pixel_scale(art)
 	var region: Rect2 = fr["region"]

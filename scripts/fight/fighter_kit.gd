@@ -21,7 +21,8 @@ const KITS := {
 		"walk": 240.0, "walk_depth": 165.0, "run": 450.0, "jump": 980.0,
 		"dash": {"ms": 300, "speed": 640.0, "invuln_ms": 200},
 		"down_ms": 1300, "down_land_frame": 5,
-		"idle_ms": 1333, "walk_ms": 800, "run_ms": 600,
+		# run_fps: 달리기 클립을 초당 이 장 수로 재생한다 (15장 → 한 바퀴 0.94초). 없으면 run_ms 한 바퀴
+		"idle_ms": 1333, "walk_ms": 800, "run_ms": 600, "run_fps": 16.0,
 		"combo": [
 			{"clip": "combo0", "ms": 350, "hit": [105, 150], "reach": [-10, 125], "depth": 34,
 				"dmg": 12.0, "kb": 110.0, "stun": 0.32, "chain": 160, "lunge": [90.0, 120]},
