@@ -62,6 +62,7 @@
 | `npcs/` | 잡화상, 약초상, 민병대 보급관, 민병대 참모 (정면·대각) | 구 저장소 `output/prologue-npcs` |
 | `militia/` | 민병대 궁수·지휘관·창병·검병 (리메이크 예정) | 구 저장소 `output/prologue-militia` |
 | `maps/forest-layers/` | 프롤로그 맵 9구역 숲 레이어판 (`background.png`, `floor.png`, `layers.ora`, 요소 조각, `layout.json`) | 구 저장소 `output/prologue-maps-v3-forest-layers` |
+| `maps/forest-layers/<구역>/animation/` | 9구역 움직이는 배경 완성본 (2026-12-12). 구역마다 `background.png`·`floor.png`·`layout.json`(바닥 경계선 `seam`, 보행 깊이 `walkYWorld`, 영웅 조명 `heroLighting`)과 미리보기 GIF. 01은 MP4도 있다. 09에는 호송 마차(`convoy.png`, `wagon-parts.png`)와 민병대 4종 AutoSprite 시트(`militia/`)가 함께 있다 | 구 프로젝트 폴더 같은 경로 (커밋 `9fff9f0` + 미커밋 수정분) |
 | `maps/resistance-camp/` | 민병대 저항군 야영지 배경 v1~v3, 지휘 천막 브리핑 | 구 저장소 `output/militia-resistance-camp` (태그 이후 커밋 `f4e4a4e`에 있음, `legacy-final`에는 없음) |
 
 ## 구 도구 — `tools/legacy/`
@@ -72,6 +73,8 @@
 | `heroes/build-barel-rika.py`, `export-godot-rika.cjs`, `barel-rika.js`, `barel-rika-data.js` | 바렐 회전 베기·견제 찌르기·흑월참 아틀라스와 타임라인 |
 | `heroes/build-hero-scroll-cast.py`, `viesa-ult-strip-arrows.py` | 두루마리 시전 시트, 흑월 난사 화살 정리 |
 | `heroes/godot/*.gd` | 구 Godot의 무브셋 재생 코드 (참고용) |
-| `prologue/split_prologue_layers.cjs`, `split_prologue_elements.cjs`, `animate_prologue_approach.py`, `prologue-layer-masks/` | 프롤로그 맵 레이어·요소 분리, 접근 연출 |
+| `prologue/split_prologue_layers.cjs`, `split_prologue_elements.cjs`, `prologue-layer-masks/` | 프롤로그 맵 레이어·요소 분리 |
+| `prologue/animate_prologue_approach.py`(01), `animate_village_gate.py`(02), `animate_riverside_escape.py`(08), `animate_moon_field.py`·`moon_field_grain.py`(09) | 구역별 배경 애니메이션 생성 |
+| `prologue/apply_prologue_polish.py`, `clean_prologue_enemies.py`, `prologue_dirt_detail.py` | 배경 마감 보정, 배경 속 적 지우기, 흙길 디테일 |
 
 주민 v2 스프라이트를 만든 스크립트는 구 저장소에서 찾지 못했다.

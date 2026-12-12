@@ -8,8 +8,8 @@ const outputRoot = path.join(root, 'output/prologue-maps-v3-forest-layers');
 const patchRoot = path.join(outputRoot, 'character-patches');
 const patchIndex = path.join(patchRoot, 'patches.json');
 const characterPatches = fs.existsSync(patchIndex) ? JSON.parse(fs.readFileSync(patchIndex, 'utf8')) : {};
-const worldScale = 0.66;
-const viewportBottom = 506;
+const worldScale = Math.round((540 / 724) * 1e6) / 1e6;
+const viewportBottom = 540;
 const underlap = 24;
 
 const scenes = [
